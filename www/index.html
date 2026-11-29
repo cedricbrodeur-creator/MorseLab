@@ -458,6 +458,35 @@ main.les{padding-bottom:210px}
 .fsel button{display:flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:999px;border:0;box-shadow:inset 0 0 0 2px var(--line2);background:var(--s1);font:700 15px var(--disp)}
 .fsel button .av{width:30px;height:30px;font-size:14px;border-radius:50%}
 .fsel button.on{box-shadow:inset 0 0 0 2px var(--ac);background:var(--ac-dim)}
+.bigin{font:700 24px var(--mono)!important;letter-spacing:.16em;text-transform:uppercase;text-align:center}
+.icrbar{height:12px;border-radius:6px;background:var(--s3);overflow:hidden;margin-top:6px}
+.icrbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--cor),var(--ac))}
+.tiles.three{grid-template-columns:repeat(3,1fr)}
+.linkb{display:block;width:100%;margin:-6px 0 16px;background:none;border:0;color:var(--mu);font:650 14px var(--disp);text-decoration:underline;text-underline-offset:3px}
+.phase{margin:44px 0 6px;padding:18px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#2A1F3D,#16302E);border:1px solid var(--line2)}
+.phase span{font:800 12px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--lil)}
+.phase b{display:block;font:800 26px var(--disp);letter-spacing:-.02em;margin:2px 0}
+.phase small{color:var(--mu);font-size:13.5px}
+.unit .uc .wpmb{min-width:64px;font:800 24px var(--disp)}
+.unit .uc .wpmb small{font:700 10px var(--disp);letter-spacing:.1em;opacity:.7}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 6px 10px;border-radius:16px;background:var(--s1);border:1px solid var(--line)}
+.bdg .medal{width:40px;height:46px;margin-bottom:6px}
+.bdg b{font:750 13px/1.2 var(--disp)}.bdg span{font-size:11px;color:var(--mu2);margin-top:3px;line-height:1.25}
+.bdg.on{border-color:var(--ac-dim)}.bdg.on span{color:var(--mu)}
+.wear{display:flex;align-items:center;gap:12px}
+.wbip{flex:none;width:110px}.wbip .masc{--ms:110px}
+.wlist{display:flex;flex-wrap:wrap;gap:6px}
+.wlist button{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:999px;border:0;background:var(--s2);box-shadow:inset 0 0 0 1.5px var(--line2);font:650 13px var(--disp)}
+.wlist button svg.i{width:13px;height:13px}
+.wlist button.on{background:var(--ac-dim);color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac)}
+.wlist button.off{color:var(--mu2)}
+.meter{height:8px;border-radius:4px;background:#0E0B06;margin:12px 0 0;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.meter i{display:block;height:100%;width:0;background:var(--mu2);transition:width .08s}
+.meter i.on{background:#FFC46B;box-shadow:0 0 8px #FFC46B}
+.okchars{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.okchars span{display:grid;place-items:center;min-width:28px;height:30px;padding:0 6px;border-radius:9px;background:var(--sea-dim);color:var(--sea);font:800 14px var(--disp)}
+#cprev .bad{color:var(--bad)}
 .cmp{font:700 22px var(--mono);letter-spacing:.12em;word-break:break-word;margin:8px 0}
 
 /* ============ PLAGE : ciel selon l'heure, mer animée, Bip et ses activités ============ */
@@ -676,7 +705,7 @@ const glyph=(code,c='')=>`<span class="mg ${c}">${[...code].map(e=>`<i class="${
    humeurs : idle (neutre), happy (contente), sad (triste), party (fête), sleep (dort), wow (surpris)
    options : {shades:1} lunettes de soleil */
 function mascot(mood='idle',cls='',o={}){
-  const ink='#2A1C15';
+  const ink='#2A1C15',wr=o.wear!==undefined?o.wear:cfg.wear,hat=(typeof WEAR_SVG!=='undefined'&&WEAR_SVG[wr])||'';
   const eyes=mood==='happy'||mood==='party'
     ?`<path d="M37 52q7-8 14 0M69 52q7-8 14 0" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`
     :mood==='sad'
@@ -708,7 +737,7 @@ function mascot(mood='idle',cls='',o={}){
     <ellipse cx="31" cy="64" rx="6.5" ry="4" fill="#EE8E7C" opacity=".5"/><ellipse cx="89" cy="64" rx="6.5" ry="4" fill="#EE8E7C" opacity=".5"/>
     <path d="M23 56a37 37 0 0 1 74 0" stroke="#F4A93B" stroke-width="6" fill="none" stroke-linecap="round"/>
     <rect x="11" y="49" width="15" height="23" rx="7.5" fill="#F4A93B"/><rect x="94" y="49" width="15" height="23" rx="7.5" fill="#F4A93B"/>
-    <rect x="14" y="54" width="4" height="13" rx="2" fill="#FFD08A" opacity=".7"/>
+    <rect x="14" y="54" width="4" height="13" rx="2" fill="#FFD08A" opacity=".7"/>${hat}
   </g>${exc}</svg>`}
 const BIP_OK=['Bien joué !','Parfait !','Excellent !','Tu as l\'oreille !','Bravo !','Impeccable !'];
 const BIP_KO=['Presque !','Pas tout à fait…','Ça viendra !','On le revoit tout à l\'heure.'];
@@ -801,7 +830,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const disp=c=>c.replace(/[<>]/g,'');
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let cfg=Object.assign({wpm:18,eff:12,tone:620,vol:.7,audio:true,vib:true,flash:false,torch:false,keyer:'straight',swap:false,hint:true},store.get('cfg',{}));
+let cfg=Object.assign({wpm:18,eff:12,tone:620,vol:.7,audio:true,vib:true,flash:false,torch:false,keyer:'straight',swap:false,hint:true,goal:50,remind:false,remindH:19,qrn:0,qsb:false,qrm:false,wear:'none'},store.get('cfg',{}));
 const PROG0=()=>({lv:2,xp:0,streak:0,last:'',sess:0,chars:{},days:{},best:{},path:{}});
 let prog=Object.assign(PROG0(),store.get('prog',{}));
 const saveCfg=()=>store.set('cfg',cfg), saveProg=()=>store.set('prog',prog);
@@ -810,13 +839,13 @@ const saveCfg=()=>store.set('cfg',cfg), saveProg=()=>store.set('prog',prog);
 const dayKey=(off=0)=>{const d=new Date();d.setDate(d.getDate()-off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const RANKS=['Débutant','Écouteur','Novice','Opérateur','Opérateur confirmé','Graphiste','Graphiste confirmé','Expert CW','Maître CW'];
 function levelOf(xp){let l=1,acc=0,need=200;while(xp>=acc+need){acc+=need;l++;need=200+100*(l-1)}return{l,cur:xp-acc,need,rank:RANKS[Math.min(RANKS.length-1,Math.floor((l-1)/2))]}}
-const streakNow=()=>prog.last===dayKey()||prog.last===dayKey(1)?prog.streak:0;
-function addXP(n){if(n<=0)return 0;const before=levelOf(prog.xp).l,t=dayKey();
-  if(prog.last!==t){prog.streak=prog.last===dayKey(1)?prog.streak+1:1;prog.last=t}
-  prog.xp+=n;prog.days[t]=(prog.days[t]||0)+n;
+const streakNow=()=>gapDays()<=1+(prog.freeze||0)?prog.streak:0;
+function addXP(n){if(n<=0)return 0;const before=levelOf(prog.xp).l,t=dayKey(),tp=todayPts();
+  bumpStreak(t);
+  prog.xp+=n;prog.days[t]=(prog.days[t]||0)+n;goalCheck(tp);scheduleSoon();
   const ks=Object.keys(prog.days).sort();while(ks.length>30)delete prog.days[ks.shift()];
   saveProg();pushProgress();return levelOf(prog.xp).l>before?levelOf(prog.xp).l:0}
-function recChar(c,good){if(c===' '||!M[c])return;const r=prog.chars[c]||(prog.chars[c]=[0,0]);r[1]++;if(good)r[0]++;
+function recChar(c,good){if(c===' '||!M[c])return;if(typeof srsRec==='function')srsRec(c,good);const r=prog.chars[c]||(prog.chars[c]=[0,0]);r[1]++;if(good)r[0]++;
   if(r[1]>=40){r[0]/=2;r[1]/=2}} /* garde surtout les résultats récents */
 const charAcc=c=>{const r=prog.chars[c];return r&&r[1]>=1?r[0]/r[1]:null};
 const weakChars=()=>Object.keys(prog.chars).filter(c=>prog.chars[c][1]>=4&&charAcc(c)<.85).sort((a,b)=>charAcc(a)-charAcc(b));
@@ -867,16 +896,29 @@ function build(text){const u=unit(),g=gaps(),ev=[];const words=String(text).trim
 let timers=[],oscs=[],playing=false;
 const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
 function stop(){timers.forEach(clearTimeout);timers=[];oscs.forEach(o=>{try{o.stop()}catch{}});oscs=[];playing=false;allOff()}
+/* un bip (enveloppe douce de 5 ms pour éviter les clics) */
+function tone(c,dest,f,st,d,vol){const osc=c.createOscillator(),g=c.createGain();osc.type='sine';osc.frequency.value=f;
+  g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(vol,st+.005);g.gain.setValueAtTime(vol,st+Math.max(.006,d-.005));g.gain.linearRampToValueAtTime(0,st+d);
+  osc.connect(g).connect(dest);osc.start(st);osc.stop(st+d+.02);oscs.push(osc);return osc}
+/* conditions réelles (réglages) : bruit de bande (QRN), évanouissements (QSB), station parasite (QRM) */
+let noiseBuf=null;
+function realCond(c,st,dur){let out=c.destination;
+  if(cfg.qsb){const bus=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();bus.gain.value=.62;lfo.frequency.value=.18+Math.random()*.3;lg.gain.value=.38;
+    lfo.connect(lg).connect(bus.gain);bus.connect(c.destination);lfo.start(st);lfo.stop(st+dur);oscs.push(lfo);out=bus}
+  if(cfg.qrn>0){if(!noiseBuf){noiseBuf=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+    const n=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();n.buffer=noiseBuf;n.loop=true;bp.type='bandpass';bp.frequency.value=cfg.tone;bp.Q.value=.7;
+    g.gain.value=cfg.qrn*cfg.vol*1.2;n.connect(bp).connect(g).connect(c.destination);n.start(st-.05);n.stop(st+dur);oscs.push(n)}
+  if(cfg.qrm){const f2=cfg.tone+(Math.random()<.5?-1:1)*(160+rnd(220)),w=cfg.wpm+3+rnd(8);let t2=Math.random()*.5;
+    atSpeed(w,w,()=>build(pick(WORDS)+' '+pick(WORDS)+' '+pick(WORDS))).forEach(e=>{if(e.on&&t2<dur)tone(c,c.destination,f2,st+t2,e.d,cfg.vol*.4);t2+=e.d})}
+  return out}
 /* exécute fn avec une vitesse imposée (défi du jour, bouteilles), sans toucher aux réglages */
 function atSpeed(w,e,fn){const a=cfg.wpm,b=cfg.eff;cfg.wpm=w;cfg.eff=Math.min(e,w);try{return fn()}finally{cfg.wpm=a;cfg.eff=b}}
 function play(text,o={}){stop();const ev=o.wpm?atSpeed(o.wpm,o.eff||o.wpm,()=>build(text)):build(text);if(!ev.length){o.onEnd&&o.onEnd();return}
   const c=cfg.audio?ac():null,base=90;let t=0;playing=true;
+  const out=c&&!o.clean?realCond(c,c.currentTime+base/1000,ev.reduce((a,e)=>a+e.d,0)+.3):c&&c.destination;
   ev.forEach(e=>{
     if(e.on){
-      if(c){const osc=c.createOscillator(),g=c.createGain(),st=c.currentTime+base/1000+t;
-        osc.type='sine';osc.frequency.value=cfg.tone;g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(cfg.vol,st+.005);
-        g.gain.setValueAtTime(cfg.vol,st+Math.max(.006,e.d-.005));g.gain.linearRampToValueAtTime(0,st+e.d);
-        osc.connect(g).connect(c.destination);osc.start(st);osc.stop(st+e.d+.02);oscs.push(osc)}
+      if(c)tone(c,out,cfg.tone,c.currentTime+base/1000+t,e.d,cfg.vol);
       const ms=e.d*1000,at=base+t*1000;
       later(()=>{flash(1);torch(true);vib(ms);lamp(true)},at);
       later(()=>{flash(0);torch(false);lamp(false)},at+ms);
@@ -923,16 +965,17 @@ const S={tab:'learn',sess:null,quiz:null,les:null,daily:null,chal:null,comp:null
 const TABS=[['learn','Accueil'],['practice','Pratique'],['friends','Amis'],['key','Manip'],['set','Réglages']];
 const header=()=>`<header class="hd"><div class="brand">${LOGO}<span>Morse<b>Lab</b></span></div>
   <button class="wpm" data-a="tab" data-k="set"><b>${cfg.wpm}</b> WPM${cfg.eff<cfg.wpm?` · ${cfg.eff} eff.`:''}</button></header>`;
-function renderNav(){const full=!S.sess&&!S.quiz,cur=S.tab==='tr'?'practice':S.tab,inc=SOC.on&&SOC.uid?incoming().length:0;
+function renderNav(){const full=!S.sess&&!S.quiz,cur=S.tab==='tr'||S.tab==='mic'?'practice':S.tab,inc=SOC.on&&SOC.uid?incoming().length:0;
   $('#nav').innerHTML=`<div class="in">${TABS.map(([k,l])=>`<button data-a="tab" data-k="${k}" class="${cur===k&&full?'on':''}">${ic(k)}${l}${k==='friends'&&inc?'<span class="dot"></span>':''}</button>`).join('')}</div>`}
 function render(){
-  const imm=!!(S.les||S.daily||S.chal||S.comp),full=!imm&&!S.sess&&!S.quiz;
+  const imm=!!(S.les||S.daily||S.chal||S.comp||S.place||S.icr),full=!imm&&!S.sess&&!S.quiz;
   $('#nav').style.display=imm?'none':'';$('#main').classList.toggle('les',imm);
   renderNav();
-  const v=S.les?vLesson:S.daily?vDaily:S.chal?vChal:S.comp?vComp:S.sess?vSess:S.quiz?vQuiz:{learn:vLearn,practice:vPractice,friends:vFriends,key:vKey,tr:vTr,set:vSet}[S.tab];
+  const v=S.les?vLesson:S.place?vPlace:S.icr?vIcr:S.daily?vDaily:S.chal?vChal:S.comp?vComp:S.sess?vSess:S.quiz?vQuiz:{learn:vLearn,practice:vPractice,friends:vFriends,key:vKey,tr:vTr,set:vSet,mic:vMic}[S.tab];
   $('#main').innerHTML=(full?header():'')+v();
   if(full){ if(S.tab==='key')bindKeyer(); if(S.tab==='tr')bindTr(); if(S.tab==='learn')placeSky($('#hero')); }
   if(S.comp)bindComp();
+  if(S.les&&!S.les.done){const it=lItem();if(it.t==='send'&&S.les.st==='ask')bindSend();if(it.t==='type'&&S.les.st==='ask')setTimeout(()=>{const t=$('#ltype');t&&t.focus()},60)}
 }
 const segBar=(n,f,nw=-1)=>`<div class="seg">${Array.from({length:n},(_,i)=>`<i class="${i===nw?'n':i<f?'f':''}"></i>`).join('')}</div>`;
 const li=(a,k,tag,t,d)=>`<button class="li" data-a="${a}" data-k="${k}"><span class="tag">${tag}</span><span class="t"><b>${t}</b><span>${d}</span></span>${ic('chev')}</button>`;
@@ -982,27 +1025,156 @@ function spread(a,prev){const out=[],rest=[...a];let last=prev||null;
   while(rest.length){const cnt={};rest.forEach(x=>cnt[x.c]=(cnt[x.c]||0)+1);
     let best=-1;rest.forEach((x,i)=>{if(last&&x.c===last.c)return;if(best<0||cnt[x.c]>cnt[rest[best].c])best=i});
     if(best<0)best=0;last=rest.splice(best,1)[0];out.push(last)}
+  /* réparation : s'il reste deux voisins identiques, on échange avec un élément qui ne crée pas de nouveau conflit */
+  const adj=t=>t.reduce((n,x,k)=>n+((k?t[k-1].c:prev&&prev.c)===x.c?1:0),0);
+  for(let i=0;i<out.length;i++){if(adj(out)===0)break;
+    for(let j=0;j<out.length;j++){if(j===i)continue;const t=out.slice();[t[i],t[j]]=[t[j],t[i]];if(adj(t)<adj(out)){out.splice(0,out.length,...t);break}}}
   return out}
 
 /* ============ PARCOURS (leçons type « chemin ») ============
    Unité u = 2 nouveaux caractères de l'ordre Koch, 3 leçons : Découvrir, Écouter, Émettre. */
 const NUNITS=Math.ceil((KOCH.length-2)/2)+1;
-const unitNew=u=>[...KOCH.slice(2*u,2*u+2)];
+const unitNew=u=>u<NUNITS?[...KOCH.slice(2*u,2*u+2)]:[];
 const unitKnown=u=>[...KOCH.slice(0,Math.min(KOCH.length,2*u+2))];
 const LESSONS=[['Découvrir','learn'],['Écouter','practice'],['Émettre','key']];
 const lDone=u=>prog.path[u]||0;
-const unitOpen=u=>u===0||lDone(u-1)>=3||prog.lv>=2*u+2;
-function curNode(){for(let u=0;u<NUNITS;u++){if(lDone(u)<3)return unitOpen(u)?{u,l:lDone(u)}:null}return null}
+const unitOpen=u=>u===0||lDone(u-1)>=3||(u<NUNITS&&prog.lv>=2*u+2);
+function curNode(){for(let u=0;u<TOTAL_U;u++){if(lDone(u)<3)return unitOpen(u)?{u,l:lDone(u)}:null}return null}
 const rhythm=code=>[...code].map((e,i)=>e==='.'?(i===code.length-1?'dit':'di'):'dah').join('-');
+/* ============ PHASE 2 : la vitesse (après les 41 caractères) ============
+   Unités de mots courants, indicatifs et phrases radio de 12 à 30 WPM, sans espacement Farnsworth. */
+const COMMON=`THE AND FOR ARE BUT NOT YOU ALL ANY CAN HAD HER WAS ONE OUR OUT DAY GET HAS HIM HIS HOW MAN NEW NOW OLD SEE TWO WAY WHO DID ITS LET PUT SAY SHE TOO USE THAT WITH HAVE THIS WILL YOUR FROM THEY KNOW WANT BEEN GOOD MUCH SOME TIME VERY WHEN COME HERE JUST LIKE LONG MAKE MANY OVER SUCH TAKE THAN THEM WELL WERE
+LE LA LES DE DU UN UNE ET EST PAS POUR QUI QUE DANS SUR AVEC CE IL ELLE ON NOUS VOUS MAIS OUI NON BIEN TRES TOUT FAIT BON DIT VA ICI CHEZ AMI SOIR JOUR NUIT MER VENT
+CQ DE TU RST UR FB OM YL HR WX TNX PSE AGN QRZ QTH QSL QRS QRQ ANT RIG PWR NAME 73 88 599`.split(/\s+/).filter((w,i,a)=>a.indexOf(w)===i);
+const PHR2=['CQ CQ DE F4XYZ','UR RST 599','NAME IS JEAN','QTH PARIS','WX SUNNY','TNX FER QSO','73 ES GL','PSE QRS','RIG 100 W','ANT DIPOLE','HW CPY','GM OM','QRZ DE VE2ABC','BEST 73','CUL TOMORROW','R R TU','HR WX COLD','FB OM TNX','PWR 5 W','QSL VIA BURO','MY NAME IS LEA','UR SIG IS FB','QRM HR SRI','AGN PSE','CQ TEST DE K1AA'];
+const SP=[{w:12,k:'common',n:'Mots courants'},{w:15,k:'common',n:'Mots courants'},{w:15,k:'calls',n:'Indicatifs'},{w:18,k:'words',n:'Vocabulaire'},{w:18,k:'qso',n:'Phrases radio'},
+  {w:20,k:'words',n:'Vocabulaire'},{w:20,k:'calls',n:'Indicatifs'},{w:22,k:'common',n:'Mots courants'},{w:22,k:'qso',n:'Phrases radio'},{w:25,k:'words',n:'Vocabulaire'},
+  {w:25,k:'calls',n:'Indicatifs'},{w:28,k:'qso',n:'Phrases radio'},{w:30,k:'words',n:'Maître CW'}];
+const TOTAL_U=NUNITS+SP.length;
+const LESSONS_SP=[['Reconnaître','practice'],['Recopier','learn'],['Mélange','key']];
+const lessonName=(u,l)=>(u<NUNITS?LESSONS:LESSONS_SP)[l];
+const spOf=u=>SP[u-NUNITS];
+/* indicatif proche : un caractère changé ou deux inversés (pièges plausibles) */
+function callVariant(c){const a=[...c],i=rnd(a.length);if(Math.random()<.5&&i<a.length-1){[a[i],a[i+1]]=[a[i+1],a[i]]}else a[i]=/\d/.test(a[i])?String(rnd(10)):pick([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']);return a.join('')}
+function makeSpeed(u,l){const sp=spOf(u),w=sp.w,seen={};
+  const pool=sp.k==='qso'?PHR2:sp.k==='common'?COMMON:LEX.filter(x=>x.length>=3);
+  const one=()=>sp.k==='calls'?randCall():pick(pool);
+  const fresh=f=>{let x;for(let i=0;i<8;i++){x=f();if(!seen[x.t+x.c])break}seen[x.t+x.c]=1;return x};
+  const hw=()=>{const c=one();let o;
+    if(sp.k==='calls'){const s=new Set([c]);while(s.size<4)s.add(callVariant(c));o=[...s]}
+    else{const near=shuffle(pool.filter(x=>x!==c&&Math.abs(x.length-c.length)<=2)).sort((a,b)=>simW(b,c)-simW(a,c)).slice(0,6);o=[c,...shuffle(near).slice(0,3)]}
+    return{t:'hearw',c,o:shuffle(o),w}};
+  const ty=()=>({t:'type',c:one(),w});
+  const sd=()=>({t:'send',c:pick(sp.k==='calls'?['CQ','DE','TU','73','QRZ']:COMMON.filter(x=>x.length<=3&&/^[A-Z]+$/.test(x)))});
+  const L=l===0?[...Array(8)].map(()=>fresh(hw)).concat([fresh(ty),fresh(ty)])
+    :l===1?[...Array(8)].map(()=>fresh(ty)).concat([fresh(hw),fresh(hw)])
+    :[fresh(hw),fresh(hw),fresh(hw),fresh(ty),fresh(ty),fresh(ty),fresh(ty),fresh(sd),fresh(sd)];
+  return spread(shuffle(L))}
+const playIt=it=>play(it.c,it.w?{wpm:it.w,eff:it.w}:{});
+
+/* ============ RÉVISIONS ESPACÉES (boîtes de Leitner) ============
+   Chaque caractère a une boîte 0..6 ; une bonne réponse le fait monter quand il est « dû », une erreur le remet à 0.
+   Intervalles : 0, 1, 2, 4, 7, 15, 30 jours. */
+const dayN=(k=dayKey())=>{const[y,m,d]=k.split('-').map(Number);return Math.round(new Date(y,m-1,d)/864e5)};
+const SRS_IV=[0,1,2,4,7,15,30];
+function srsRec(c,good){if(!M[c])return;const s=prog.srs||(prog.srs={}),t=dayN(),r=s[c]||(s[c]={b:0,d:t});
+  if(good){if(r.d<=t){r.b=Math.min(6,r.b+1);r.d=t+SRS_IV[r.b]}}else{r.b=0;r.d=t}}
+const dueChars=()=>{const s=prog.srs||{},t=dayN();return[...KOCH.slice(0,prog.lv)].filter(c=>s[c]&&s[c].d<=t).sort((a,b)=>s[a].b-s[b].b)};
+const reviewReady=()=>prog.revDay!==dayKey()&&dueChars().length>=3;
+function startReview(){stop();const due=dueChars().slice(0,8),kn=[...KOCH.slice(0,Math.max(prog.lv,4))];
+  const hear=c=>({t:'hear',c,o:shuffle([c,...shuffle(kn.filter(x=>x!==c)).slice(0,3)])});
+  const items=[];due.forEach((c,i)=>{items.push(hear(c));items.push(i%2?{t:'build',c}:{t:'see',c,o:shuffle([M[c],...shuffle(kn.filter(x=>x!==c&&M[x]!==M[c])).slice(0,2).map(x=>M[x])])})});
+  const ws=wordsFor(kn,3,6).filter(w=>due.some(c=>w.includes(c)));
+  for(let i=0;i<2&&ws.length;i++){const w=pick(ws),ex=shuffle(kn.filter(x=>!w.includes(x))).slice(0,2);items.push({t:'word',c:w,real:true,bank:shuffle([...w,...ex])})}
+  S.les={u:-1,l:-1,review:true,kn,items:spread(shuffle(items)),i:0,ok:0,tot:0,st:'ask',sel:null,built:'',ans:[],combo:0,best:0,t0:Date.now(),done:false};render();lAuto()}
+
+/* ============ TEST DE NIVEAU : sauter les unités déjà connues ============ */
+function startPlace(){stop();S.place={u:0,k:0,miss:0,passed:0,st:'ask',sel:null};placeQ();render();placePlay()}
+function placeQ(){const z=S.place,nw=unitNew(z.u),kn=unitKnown(z.u),c=nw[z.k];z.c=c;z.o=shuffle([c,...shuffle(kn.filter(x=>x!==c)).slice(0,3)]);z.sel=null;z.st='ask'}
+const placePlay=()=>{const z=S.place;if(z)setTimeout(()=>{if(S.place===z)play(z.c)},300)};
+function placePick(i){const z=S.place;if(!z||z.st!=='ask')return;z.sel=i;const good=z.o[i]===z.c;z.st=good?'right':'wrong';sfx(good);render();
+  setTimeout(()=>{if(S.place!==z)return;
+    if(!good){placeEnd();return}
+    z.k++;if(z.k>=unitNew(z.u).length){z.passed=z.u+1;z.u++;z.k=0;if(z.u>=NUNITS){placeEnd();return}}
+    placeQ();render();placePlay()},good?450:900)}
+function placeEnd(){const z=S.place;stop();z.done=true;
+  for(let u=0;u<z.passed;u++)prog.path[u]=Math.max(lDone(u),3);
+  if(z.passed)prog.lv=Math.max(prog.lv,Math.min(KOCH.length,2*z.passed+2));saveProg();render()}
+function vPlace(){const z=S.place;
+  if(z.done)return `<div class="fin">${mascot(z.passed?'party':'happy',z.passed?'jump':'')}
+    <h1>${z.passed?`${z.passed} unité${z.passed>1?'s':''} validée${z.passed>1?'s':''} !`:'On part du début'}</h1>
+    <p class="muted">${z.passed?`Tu connais déjà ${esc(KOCH.slice(0,Math.min(41,2*z.passed+2)))}. Tu reprends à l'unité ${z.passed+1}.`:'Pas de souci : le parcours commence en douceur avec K et M.'}</p></div>
+    <div class="lfoot"><div class="in"><button class="btn" data-a="placeclose">Continuer</button></div></div>`;
+  return `<div class="ltop"><button class="iconb" data-a="placestop" aria-label="Arrêter">${ic('close')}</button><div class="lbar"><i style="width:${z.u/NUNITS*100}%"></i></div><span class="combo">${z.passed}/${NUNITS}</span></div>
+  <div class="lq">Test de niveau · quel caractère entends-tu ?</div>
+  <div class="lhear"><button class="spk" data-a="placeplay" aria-label="Écouter"><span class="lamp"></span>${ic('speaker')}</button>${mascot('idle','live')}<span class="say">Une erreur et on s'arrête là</span></div>
+  <div class="tiles">${z.o.map((o,i)=>`<button class="tile ${z.st==='ask'?'':o===z.c?'ok':z.sel===i?'bad':''}" data-a="placepick" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+  <div class="lfoot"><div class="in"><button class="btn sec" data-a="placestop">Arrêter ici et garder ${z.passed} unité${z.passed>1?'s':''}</button></div></div>`}
+
+/* ============ RÉFLEXE : reconnaissance instantanée (ICR) ============
+   Un caractère, quelques tuiles, un chrono qui se resserre à chaque bonne réponse. */
+function startIcr(){stop();const set=[...KOCH.slice(0,Math.max(prog.lv,4))];
+  S.icr={set,n:20,i:0,ok:0,lim:1500,times:[],st:'wait',done:false};icrNext()}
+function icrNext(){const z=S.icr;if(!z)return;if(z.i>=z.n){icrEnd();return}
+  z.c=pickW(z.set);z.o=shuffle([z.c,...shuffle(z.set.filter(x=>x!==z.c)).slice(0,Math.min(5,z.set.length-1))]);z.st='wait';z.sel=null;render();
+  setTimeout(()=>{if(S.icr!==z)return;play(z.c,{wpm:Math.max(cfg.wpm,20),eff:Math.max(cfg.wpm,20),onEnd:()=>{if(S.icr!==z||z.st!=='wait')return;
+    z.st='go';z.t0=performance.now();const b=$('#icri');if(b){b.style.transition='none';b.style.width='100%';b.offsetWidth;b.style.transition=`width ${z.lim}ms linear`;b.style.width='0%'}
+    clearTimeout(z.to);z.to=setTimeout(()=>icrAns(-1),z.lim)}})},350)}
+function icrAns(i){const z=S.icr;if(!z||z.st!=='go')return;clearTimeout(z.to);const dt=performance.now()-z.t0,good=i>=0&&z.o[i]===z.c&&dt<=z.lim+30;
+  z.sel=i;z.st=good?'right':'wrong';z.i++;recChar(z.c,good);
+  if(good){z.ok++;z.times.push(dt);z.lim=Math.max(450,Math.round(z.lim*.92))}else z.lim=Math.min(2500,Math.round(z.lim*1.12));
+  z.last=good?Math.round(dt)+' ms':i<0?'Trop tard !':'Raté';sfx(good);render();setTimeout(()=>{if(S.icr===z)icrNext()},good?450:1000)}
+function icrEnd(){const z=S.icr;z.done=true;z.avg=z.times.length?Math.round(z.times.reduce((a,b)=>a+b,0)/z.times.length):0;
+  const b=prog.best.icr;z.rec=z.ok>=15&&z.avg&&(!b||z.avg<b);if(z.rec)prog.best.icr=z.avg;prog.sess++;
+  z.pts=z.ok*8+(z.ok===z.n?40:0);z.lvup=addXP(z.pts);saveProg();checkBadges({icr:z});render()}
+function vIcr(){const z=S.icr;
+  if(z.done)return `<div class="fin">${z.ok>=15?confetti():''}${mascot(z.ok>=15?'party':z.ok>=10?'happy':'sad',z.ok>=15?'jump':'')}
+    <h1>${z.rec?'Nouveau record !':z.ok>=15?'Réflexes d\'opérateur !':'Bien essayé !'}</h1><p class="muted" style="margin:0">Réflexe · ${z.set.length} caractères</p>
+    <div class="fintiles"><div><span>Réussis</span><b class="${z.ok>=18?'ok':''}">${z.ok}/${z.n}</b></div><div><span>Moyenne</span><b>${z.avg?z.avg+' ms':'—'}</b></div><div><span>Points</span><b class="pend">+${z.pts}</b></div></div>
+    ${prog.best.icr?`<p class="note">Ton record : ${prog.best.icr} ms en moyenne</p>`:''}</div>
+    <div class="lfoot"><div class="in"><div class="btns"><button class="btn sec" data-a="icrclose">Terminer</button><button class="btn" data-a="icr">${ic('replay')}Rejouer</button></div></div></div>`;
+  return `<div class="ltop"><button class="iconb" data-a="icrclose" aria-label="Quitter">${ic('close')}</button><div class="lbar"><i style="width:${z.i/z.n*100}%"></i></div><span class="combo">${z.i}/${z.n}</span></div>
+  <div class="lq">Réflexe · réponds avant la fin du chrono</div>
+  <div class="icrbar"><i id="icri" style="width:${z.st==='go'?0:100}%"></i></div>
+  <div class="center muted" style="margin:10px 0 18px;min-height:22px;font:700 15px var(--disp)">${z.st==='wait'?'Écoute…':z.st==='go'?`${z.lim} ms`:`<span class="${z.st==='right'?'ok':'bad'}">${z.last}</span>`}</div>
+  <div class="tiles three">${z.o.map((o,i)=>`<button class="tile ${z.st==='right'||z.st==='wrong'?(o===z.c?'ok':z.sel===i?'bad':''):''}" data-a="icrpick" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+  <p class="note center" style="margin-top:16px">Au clavier : tape directement la lettre.</p>`}
+
+/* ============ ÉMETTRE AU MANIPULATEUR (exercice « send ») ============
+   On tape au manipulateur (écran, barre d'espace ou adaptateur USB/Bluetooth) ; Bip décode et note le rythme. */
+const SEND_KEYS=['Space','ControlLeft','ControlRight'];
+let sendT0=null;
+function sendDown(){const z=S.les;if(!z||z.st!=='ask'||sendT0!=null)return;sendT0=performance.now();keyOn()}
+function sendUp(){if(sendT0==null)return;const d=performance.now()-sendT0;sendT0=null;keyOff();const z=S.les;if(!z)return;
+  z.slog=z.slog||[];z.slog.push(d);const sym=decClassify(d);decPush(sym,decDot())}
+function updSend(){const o=$('#sout');if(!o)return;
+  o.innerHTML=`${esc(dec.out)}${dec.el?`<span class="pend">${glyph(dec.el)}</span>`:''}${!dec.out&&!dec.el?'<span style="color:var(--mu2);font:15px var(--sans);letter-spacing:0">Bip décode ici ce que tu tapes</span>':''}`;
+  const b=document.querySelector('.lfoot [data-a="lcheck"]');if(b)b.disabled=!lCanCheck()}
+function bindSend(){decReset();dec.hist=[];dec.dot=prog.sendDot||130;dec.cb=updSend;updSend();
+  const el=$('#lsk');if(!el)return;
+  el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch{}el.classList.add('down');sendDown()});
+  ['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>{el.classList.remove('down');sendUp()}));
+  el.addEventListener('contextmenu',e=>e.preventDefault())}
+/* note de rythme : rapport trait/point (idéal 3) et régularité */
+function rhythmScore(log){if(!log||!log.length)return null;const mn=Math.min(...log),mx=Math.max(...log),thr=mx/mn>=2?Math.sqrt(mn*mx):2*decDot();
+  const di=log.filter(x=>x<thr),da=log.filter(x=>x>=thr),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  const cv=a=>a.length<2?0:Math.sqrt(avg(a.map(x=>(x-avg(a))**2)))/avg(a);
+  let sc=100-35*(cv(di)+cv(da)),tip='';
+  if(di.length&&da.length){const r=avg(da)/avg(di);sc-=Math.abs(r-3)*18;tip=r<2.3?'Tes traits sont un peu courts.':r>3.9?'Tes traits sont un peu longs.':''}
+  return{sc:Math.max(0,Math.min(100,Math.round(sc))),tip}}
+
 
 /* Génère une leçon. Plus on connaît de lettres, plus les exercices d'écoute utilisent de vrais mots
    (choix du mot entendu, mot à reconstituer), et jamais deux exercices de suite sur le même caractère. */
-function makeLesson(u,l){const nw=unitNew(u),kn=unitKnown(u),seen={};
+function makeLesson(u,l){if(u>=NUNITS)return makeSpeed(u,l);const nw=unitNew(u),kn=unitKnown(u),seen={};
   const lex=wordsFor(kn,2,Math.min(7,3+Math.floor(kn.length/7)));
   const wp=Math.min(.7,Math.max(0,(kn.length-4)/14)); /* part des exercices d'écoute construits sur des mots */
   const key=x=>x.t+':'+x.c;
-  const fresh=f=>{let x;for(let i=0;i<8;i++){x=f();if(!seen[key(x)])break}seen[key(x)]=1;return x};
-  const tgt=()=>Math.random()<.55?pick(nw):pickW(kn);
+  const fresh=f=>{let x;for(let i=0;i<8;i++){x=f();if(!seen[key(x)])break}seen[key(x)]=1;use[x.c]=(use[x.c]||0)+1;return x};
+  const use={},tgt=()=>{let c=Math.random()<.55?pick(nw):pickW(kn);
+    /* peu de lettres connues : on équilibre pour pouvoir toujours alterner */
+    if(kn.length<=4){const least=[...kn].sort((a,b)=>(use[a]||0)-(use[b]||0))[0];if((use[c]||0)>(use[least]||0))c=least}
+    return c};
   const pickWord=()=>{const wn=lex.filter(w=>nw.some(c=>w.includes(c))),pool=wn.length&&Math.random()<.7?wn:lex;return pool.length?pick(pool):null};
   const hear=c=>({t:'hear',c,o:shuffle([c,...shuffle(kn.filter(x=>x!==c)).slice(0,3)])});
   const hearW=()=>{const w=pickWord();if(!w)return hear(tgt());
@@ -1017,36 +1189,40 @@ function makeLesson(u,l){const nw=unitNew(u),kn=unitKnown(u),seen={};
   if(l===0){head=nw.map(c=>({t:'intro',c}));nw.forEach(c=>rest.push(fresh(()=>hear(c)),fresh(()=>see(c))));
     rest.push(fresh(()=>hear(tgt())),fresh(()=>hear(tgt())),fresh(()=>see(tgt())),fresh(H))}
   else if(l===1){for(let i=0;i<6;i++)rest.push(fresh(H));rest.push(fresh(()=>see(tgt())),fresh(()=>see(tgt())),fresh(word),fresh(word))}
-  else{head=nw.map(c=>fresh(()=>build(c)));rest.push(fresh(()=>build(tgt())),fresh(()=>build(tgt())),fresh(H),fresh(H),fresh(word),fresh(word),fresh(word))}
+  else{head=nw.map(c=>fresh(()=>build(c)));rest.push(...nw.map(c=>({t:'send',c,hint:true})),fresh(()=>build(tgt())),fresh(H),fresh(H),fresh(word),fresh(word))}
   return[...head,...spread(shuffle(rest),head[head.length-1])]}
 /* une erreur revient plus tard dans la leçon, jamais collée à un exercice sur le même caractère */
 function insertRetry(z,cp){const a=z.items,same=(x,y)=>x&&y&&x.c===y.c;
   for(let p=Math.min(a.length,z.i+2);p<=a.length;p++)if(!same(a[p-1],cp)&&!same(a[p],cp)){a.splice(p,0,cp);return}
-  const kn=unitKnown(z.u),other=kn.filter(c=>!String(cp.c).includes(c));
+  const kn=z.kn||unitKnown(Math.max(0,z.u)),other=kn.filter(c=>c!==cp.c&&c!==(a[a.length-1]||{}).c);
   if(other.length){const c=pick(other);a.push({t:'hear',c,o:shuffle([c,...shuffle(kn.filter(x=>x!==c)).slice(0,3)])})}
   a.push(cp)}
 
-function startLesson(u,l){stop();S.les={u,l,items:makeLesson(u,l),i:0,ok:0,tot:0,st:'ask',sel:null,built:'',ans:[],combo:0,best:0,t0:Date.now(),done:false};
-  prog.lv=Math.max(prog.lv,Math.min(KOCH.length,2*u+2));saveProg();render();lAuto()}
+function startLesson(u,l){stop();S.les={u,l,kn:unitKnown(u),items:makeLesson(u,l),i:0,ok:0,tot:0,st:'ask',sel:null,built:'',ans:[],combo:0,best:0,t0:Date.now(),done:false};
+  if(u<NUNITS)prog.lv=Math.max(prog.lv,Math.min(KOCH.length,2*u+2));saveProg();render();lAuto()}
 const lItem=()=>S.les.items[S.les.i];
-const isWordIt=it=>it.t==='word'||it.t==='hearw';
+const isWordIt=it=>it.t==='word'||it.t==='hearw'||it.t==='type'||it.c.length>1;
 function lAuto(){const z=S.les;if(!z||z.done)return;const it=lItem();
-  if(it.t==='hear'||it.t==='hearw'||it.t==='word'||it.t==='intro')setTimeout(()=>{if(S.les===z&&lItem()===it)play(it.c)},350)}
-function lCanCheck(){const z=S.les,it=lItem();return it.t==='intro'||(it.t==='build'?z.built.length>0:it.t==='word'?z.ans.length>0:z.sel!=null)}
+  if(it.t==='hear'||it.t==='hearw'||it.t==='word'||it.t==='intro'||it.t==='type')setTimeout(()=>{if(S.les===z&&lItem()===it)playIt(it)},350)}
+function lCanCheck(){const z=S.les,it=lItem();return it.t==='intro'||it.t==='type'||(it.t==='send'?!!(dec.out.trim()||dec.el):it.t==='build'?z.built.length>0:it.t==='word'?z.ans.length>0:z.sel!=null)}
+const normT=v=>String(v||'').toUpperCase().replace(/\s+/g,' ').trim();
 function sfx(ok){if(!cfg.audio)return;try{const c=ac(),t=c.currentTime;(ok?[[784,0],[1175,.09]]:[[247,0],[196,.12]]).forEach(([f,d])=>{const o=c.createOscillator(),g=c.createGain();o.type=ok?'triangle':'square';o.frequency.value=f;
   g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(cfg.vol*(ok?.35:.12),t+d+.01);g.gain.exponentialRampToValueAtTime(.001,t+d+.22);o.connect(g).connect(c.destination);o.start(t+d);o.stop(t+d+.25)})}catch{}}
 function lCheck(){const z=S.les,it=lItem();if(z.st!=='ask'||!lCanCheck())return;stop();
   if(it.t==='intro'){lNext();return}
-  const ans=it.t==='build'?z.built:it.t==='word'?z.ans.map(i=>it.bank[i]).join(''):it.o[z.sel];
-  const good=it.t==='see'||it.t==='build'?ans===M[it.c]:ans===it.c;
+  if(it.t==='type'){const el=$('#ltype');z.typed=normT(el&&el.value);if(!z.typed){toast('Écris ce que tu as entendu');return}}
+  if(it.t==='send'){decHold();if(dec.el){dec.out+=REV[dec.el]||'?';dec.el=''}z.typed=dec.out.replace(/\s+/g,'');z.rh=rhythmScore(z.slog);z.slog=[];prog.sendDot=Math.round(decDot());dec.cb=null}
+  const ans=it.t==='build'?z.built:it.t==='word'?z.ans.map(i=>it.bank[i]).join(''):it.t==='type'||it.t==='send'?z.typed:it.o[z.sel];
+  const good=it.t==='see'||it.t==='build'?ans===M[it.c]:it.t==='send'?ans===it.c.replace(/ /g,''):ans===it.c;
   z.tot++;if(good){z.ok++;z.combo++;z.best=Math.max(z.best,z.combo)}else{z.combo=0;if(!it.retry)insertRetry(z,Object.assign({},it,{retry:true,o:it.o&&shuffle(it.o),bank:it.bank&&shuffle(it.bank)}))}
-  if(!isWordIt(it))recChar(it.c,good);else[...it.c].forEach(ch=>recChar(ch,good));
+  if(!isWordIt(it))[...it.c].forEach(ch=>recChar(ch,good));else[...it.c].forEach(ch=>recChar(ch,good));
   z.st=good?'right':'wrong';sfx(good);if(cfg.vib&&!good)vib(120);render();
-  if(!good)setTimeout(()=>{if(S.les===z&&z.st==='wrong')play(it.c)},450)}
-function lNext(){const z=S.les;stop();z.i++;z.st='ask';z.sel=null;z.built='';z.ans=[];
+  if(!good&&it.t!=='send')setTimeout(()=>{if(S.les===z&&z.st==='wrong')playIt(it)},450)}
+function lNext(){const z=S.les;stop();z.i++;z.st='ask';z.sel=null;z.built='';z.ans=[];z.typed='';z.rh=null;dec.cb=null;
   if(z.i>=z.items.length){z.done=true;const acc=z.tot?z.ok/z.tot:1;
-    if(lDone(z.u)<=z.l)prog.path[z.u]=z.l+1;
-    prog.sess++;z.pts=z.ok*15+50+(acc===1?30:0);z.lvup=addXP(z.pts);saveProg();render();return}
+    if(z.review)prog.revDay=dayKey();else if(lDone(z.u)<=z.l)prog.path[z.u]=z.l+1;
+    if(acc===1)z.perfect=true;
+    prog.sess++;z.pts=z.ok*15+50+(acc===1?30:0);z.lvup=addXP(z.pts);saveProg();checkBadges({les:z});render();return}
   render();lAuto()}
 /* petite explosion de confettis (écrans de fin) */
 const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({length:30},(_,i)=>{const a=Math.random()*Math.PI*2,d=90+Math.random()*140;
@@ -1055,7 +1231,7 @@ const confetti=()=>`<div class="confetti" aria-hidden="true">${Array.from({lengt
 function vLesson(){const z=S.les;
   if(z.done){const acc=z.tot?Math.round(z.ok/z.tot*100):100,secs=Math.round((Date.now()-z.t0)/1000);
     return `<div class="fin">${confetti()}${mascot('party','jump')}
-    <h1>${acc===100?'Sans faute !':acc>=80?'Leçon terminée !':'Bien tenu !'}</h1><p class="muted" style="margin:0">Unité ${z.u+1} · ${LESSONS[z.l][0]}</p>
+    <h1>${acc===100?'Sans faute !':acc>=80?'Leçon terminée !':'Bien tenu !'}</h1><p class="muted" style="margin:0">${z.review?'Révision du jour':`Unité ${z.u+1} · ${lessonName(z.u,z.l)[0]}`}</p>
     <div class="fintiles"><div><span>Points</span><b class="pend">+${z.pts}</b></div><div><span>Précision</span><b class="${acc>=90?'ok':''}">${acc}%</b></div><div><span>Temps</span><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b></div></div>
     ${z.lvup?`<div class="unlock" style="margin-top:14px">Niveau ${z.lvup} atteint · ${levelOf(prog.xp).rank}</div>`:''}
     </div><div class="lfoot"><div class="in"><button class="btn" data-a="lquit">Continuer</button></div></div>`}
@@ -1069,8 +1245,16 @@ function vLesson(){const z=S.les;
     body=`<div class="lhear"><button class="spk" data-a="lplay" aria-label="Écouter"><span class="lamp"></span>${ic('speaker')}</button>${mascot('idle','live')}</div>
     <div class="tiles">${it.o.map((o,i)=>`<button class="tile ${tileSt(z,it,i,o===it.c)}" data-a="lsel" data-i="${i}">${esc(o)}</button>`).join('')}</div>`}
   else if(it.t==='hearw'){q='Quel mot entends-tu ?';
-    body=`<div class="lhear"><button class="spk" data-a="lplay" aria-label="Écouter"><span class="lamp"></span>${ic('speaker')}</button>${mascot('idle','live')}<span class="say">Un vrai mot cette fois !</span></div>
+    body=`<div class="lhear"><button class="spk" data-a="lplay" aria-label="Écouter"><span class="lamp"></span>${ic('speaker')}</button>${mascot('idle','live')}<span class="say">${it.w?it.w+' WPM':'Un vrai mot cette fois !'}</span></div>
     <div class="tiles one">${it.o.map((o,i)=>`<button class="tile w ${tileSt(z,it,i,o===it.c)}" data-a="lsel" data-i="${i}">${esc(o)}</button>`).join('')}</div>`}
+  else if(it.t==='type'){q=it.c.includes(' ')?'Recopie la phrase entendue':'Recopie ce que tu entends';
+    body=`<div class="lhear"><button class="spk" data-a="lplay" aria-label="Écouter"><span class="lamp"></span>${ic('speaker')}</button>${mascot('idle','live')}<span class="say">${it.w||cfg.wpm} WPM</span></div>
+    ${z.st==='ask'?`<input type="text" id="ltype" class="bigin" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Tape ce que tu entends">`
+      :`<div class="target">${[...it.c].map((c,i)=>`<span class="${z.typed[i]===c?'ok':'bad'}">${c===' '?'&nbsp;':esc(c)}</span>`).join('')}</div><p class="muted center">Tu as écrit <b class="mono" style="color:var(--tx)">${esc(z.typed)||'—'}</b></p>`}`}
+  else if(it.t==='send'){q=`Émets « ${esc(it.c)} » au manipulateur`;
+    body=`<div class="bigc" style="padding:0 0 4px"><div class="ch" style="font-size:${it.c.length>2?46:64}px">${esc(it.c)}</div>${it.hint?`<div class="rh">${[...it.c].map(c=>rhythm(M[c])).join(' · ')}</div>`:''}</div>
+    <div class="lcd" id="sout" style="margin-top:14px;min-height:64px"></div>
+    <div class="pads"><button class="pad sk" id="lsk" style="height:150px"><span class="lamp"></span>${ic('key')}<b>APPUYER</b><small>Court = point · long = trait · espace ou adaptateur</small></button></div>`}
   else if(it.t==='see'){q=`Quel est le code de « ${esc(it.c)} » ?`;
     body=`<div class="bigc" style="padding:0 0 18px"><div class="ch" style="font-size:64px">${esc(it.c)}</div></div>
     <div class="tiles one">${it.o.map((o,i)=>`<button class="tile ${tileSt(z,it,i,o===M[it.c])}" data-a="lsel" data-i="${i}">${glyph(o)}</button>`).join('')}</div>`}
@@ -1086,7 +1270,8 @@ function vLesson(){const z=S.les;
     ?`<div class="lfoot"><div class="in"><button class="btn" data-a="lcheck" ${lCanCheck()?'':'disabled'}>${it.t==='intro'?'Continuer':'Vérifier'}</button></div></div>`
     :`<div class="lfoot ${z.st}"><div class="in"><div class="verdict">${mascot(z.st==='right'?'happy':'sad',z.st==='right'?'jump':'')}<div>
       <b>${z.st==='right'?pick(BIP_OK):pick(BIP_KO)}</b>
-      <span>${z.st==='right'&&z.combo>=3?`${z.combo} bonnes réponses d'affilée`:`${z.st==='right'?'':'Réponse : '}<b class="mono" style="color:var(--tx)">${esc(it.c)}</b> ${isWordIt(it)?'':glyph(M[it.c])}`}</span></div></div>
+      <span>${it.t==='send'?`${z.st==='right'?'':`Bip a lu <b class="mono" style="color:var(--tx)">${esc(z.typed)||'—'}</b> · `}${z.rh?`Rythme ${z.rh.sc} %${z.rh.tip?' · '+z.rh.tip:''}`:''}`
+        :z.st==='right'&&z.combo>=3?`${z.combo} bonnes réponses d'affilée`:`${z.st==='right'?'':'Réponse : '}<b class="mono" style="color:var(--tx)">${esc(it.c)}</b> ${isWordIt(it)?'':glyph(M[it.c])}`}</span></div></div>
       <button class="btn" data-a="lnext">Continuer</button></div></div>`;
   return `<div class="ltop"><button class="iconb" data-a="lquit" aria-label="Quitter">${ic('close')}</button><div class="lbar"><i style="width:${pct}%"></i></div><span class="combo">${z.combo>=2?ic('flame')+z.combo:''}</span></div>
   <div class="lq">${q}</div>${body}${foot}`}
@@ -1097,7 +1282,7 @@ const SBC=window.MORSELAB_SUPABASE||{};
 const SOC={on:!!(SBC.url&&SBC.anonKey&&window.supabase),sb:null,uid:null,user:null,auth:null,me:null,friends:[],ch:[],daily:[],loading:false,err:'',shown:new Set(),last:0,busy:false};
 function sbc(){if(!SOC.sb)SOC.sb=window.supabase.createClient(SBC.url,SBC.anonKey,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'morselab-auth',detectSessionInUrl:false}});return SOC.sb}
 async function rpc(fn,args){const{data,error}=await sbc().rpc(fn,args||{});if(error)throw new Error(error.message);return data}
-const busyView=()=>!!(S.les||S.sess||S.quiz||S.daily||S.chal||S.comp);
+const busyView=()=>!!(S.les||S.sess||S.quiz||S.daily||S.chal||S.comp||S.place||S.icr);
 async function socInit(){if(!SOC.on)return;
   try{const{data}=await sbc().auth.getSession();SOC.user=data.session?data.session.user:null;SOC.uid=SOC.user?SOC.user.id:null;
     if(SOC.uid){await cloudRestore();await socRefresh(true)}}
@@ -1127,7 +1312,7 @@ async function socJoin(){const el=$('#uname'),name=el?el.value.trim():'';
   SOC.busy=false;render()}
 let pushT=null;
 function pushProgress(now){if(!SOC.on||!SOC.me)return;clearTimeout(pushT);
-  pushT=setTimeout(()=>rpc('save_progress',{p_data:prog,p_xp:prog.xp,p_level:levelOf(prog.xp).l,p_streak:streakNow(),p_chars:prog.lv,p_lessons:Object.values(prog.path).reduce((a,b)=>a+b,0)}).catch(()=>{}),now?0:1500)}
+  pushT=setTimeout(()=>(rpc('set_week',{p_week:weekKey(),p_xp:weekXP()}).catch(()=>{}),rpc('save_progress',{p_data:prog,p_xp:prog.xp,p_level:levelOf(prog.xp).l,p_streak:streakNow(),p_chars:prog.lv,p_lessons:Object.values(prog.path).reduce((a,b)=>a+b,0)}).catch(()=>{})),now?0:1500)}
 /* ---- Code de récupération (sans e-mail) : retrouver son compte après une réinstallation ----
    Le serveur génère un code de 12 caractères (new_recovery_code) ; l'app le garde localement pour l'afficher.
    Sur un nouvel appareil : connexion anonyme puis claim_account(code) rattache le profil, les amis et la sauvegarde.
@@ -1216,12 +1401,12 @@ function ovSkip(){const s=$('#scene');if(!s)return;ovT.forEach(clearTimeout);ovT
 function openBottle(id){const c=SOC.ch.find(x=>x.id===id);closeOv();if(!c)return;stop();
   rpc('open_challenge',{p_id:id}).catch(()=>{});c.opened_at=c.opened_at||new Date().toISOString();
   S.chal={c,from:nameOf(c.from_id),res:null,busy:false,plays:0};render();setTimeout(()=>{if(S.chal&&S.chal.c===c)cPlay()},450)}
-function cPlay(){const z=S.chal;if(!z)return;z.plays++;play(z.c.message,{wpm:z.c.wpm})}
+function cPlay(){const z=S.chal;if(!z)return;z.plays++;play(z.c.message,{wpm:z.c.wpm,clean:true})}
 async function cSubmit(){const z=S.chal,el=$('#cans');if(!z||z.res||z.busy||!el)return;
   if(!el.value.trim()){toast('Écris ce que tu as entendu');return}
   z.busy=true;stop();render();
   try{const r=await rpc('complete_challenge',{p_id:z.c.id,p_answer:el.value});z.res=r;Object.assign(z.c,r);
-    z.pts=Math.round(r.score/2)+20;z.lvup=addXP(z.pts);sfx(r.score>=80)}
+    z.pts=Math.round(r.score/2)+20;z.lvup=addXP(z.pts);sfx(r.score>=80);checkBadges({decode:r.score})}
   catch(e){toast(e.message)}
   z.busy=false;render();socRefresh(false)}
 function vChal(){const z=S.chal,c=z.c;
@@ -1245,27 +1430,63 @@ function vChal(){const z=S.chal,c=z.c;
 
 /* ---- Écrire une bouteille ---- */
 const CLEAN=s=>s.toUpperCase().replace(/[^A-Z0-9 .,?/=]/g,'').replace(/\s+/g,' ').slice(0,40);
-function startComp(to,re){stop();closeOv();S.chal=null;S.comp={to:to||null,re:re||null,text:'',wpm:Math.max(8,Math.min(cfg.wpm,25)),busy:false};render()}
-function vComp(){const z=S.comp,f=SOC.friends.find(x=>x.id===z.to);
+/* ---- Préférences des bouteilles reçues : caractères acceptés et vitesse ----
+   bottle_chars null = automatique (les caractères débloqués du joueur, dans l'ordre Koch) */
+const allowedOf=p=>p?(p.bottle_chars||KOCH.slice(0,Math.max(2,Math.min(KOCH.length,p.chars||2)))):KOCH;
+const wpmOf=p=>(p&&p.bottle_wpm)||12;
+const badChars=(txt,allow)=>[...new Set([...txt.replace(/ /g,'')].filter(c=>!allow.includes(c)))];
+function prefsCard(){const me=SOC.me,b=S.bp,al=allowedOf(me);
+  if(!b)return `<div class="card feat h-sea"><span class="fi">${ic('bottle')}</span><div class="t"><b>Bouteilles que je reçois</b>
+    <span>${me.bottle_chars?`${al.length} caractères choisis`:`Automatique : mes ${al.length} caractères`} · ${wpmOf(me)} WPM</span></div><button class="ghost" data-a="bpopen">Modifier</button></div>`;
+  const custom=b.mode==='custom';
+  return `<div class="card"><span class="kick">Bouteilles que je reçois</span>
+    <p class="note" style="margin:6px 0 12px">Tes amis ne pourront t'écrire qu'avec ces caractères, et leur bouteille sera réglée à ta vitesse.</p>
+    <div class="seglist"><button class="${custom?'':'on'}" data-a="bpmode" data-k="auto">Automatique</button><button class="${custom?'on':''}" data-a="bpmode" data-k="custom">Je choisis</button></div>
+    ${custom?`<div class="chips">${[...KOCH].map(c=>`<button class="chip ${b.set.includes(c)?'new':'lock'}" data-a="bpchar" data-t="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <div class="btns" style="margin-top:6px"><button class="ghost" data-a="bpfill" data-k="mine">Mes lettres</button><button class="ghost" data-a="bpfill" data-k="all">Tout</button><button class="ghost" data-a="bpfill" data-k="none">Aucune</button></div>`
+      :`<p class="note">Suit ta progression : aujourd'hui <b class="mono" style="color:var(--tx);letter-spacing:.08em">${esc(KOCH.slice(0,prog.lv))}</b></p>`}
+    <div class="set col" style="border:0;padding:16px 0 0"><div class="row"><span>Vitesse préférée</span><span class="v" id="bpwpmv">${b.wpm} WPM</span></div>
+      <input type="range" id="bpwpm" min="5" max="30" step="1" value="${b.wpm}" style="--p:${pct(b.wpm,5,30)}"></div>
+    <div class="btns"><button class="btn sec" data-a="bpcancel">Annuler</button><button class="btn" data-a="bpsave" ${SOC.busy?'disabled':''}>Enregistrer</button></div></div>`}
+async function bpSave(){const b=S.bp;if(!b||SOC.busy)return;
+  if(b.mode==='custom'&&b.set.length<2){toast('Choisis au moins 2 caractères');return}
+  SOC.busy=true;render();
+  try{const r=await rpc('set_bottle_prefs',{p_chars:b.mode==='custom'?b.set:'',p_wpm:b.wpm});if(r)Object.assign(SOC.me,r);S.bp=null;toast('Préférences enregistrées')}
+  catch(e){toast(/function|schema/i.test(e.message)?'Mets à jour la base Supabase (schema.sql) pour activer cette option':e.message)}
+  SOC.busy=false;render()}
+/* ---- Écrire une bouteille : limitée aux caractères que l'ami accepte, à sa vitesse préférée ---- */
+function startComp(to,re){stop();closeOv();S.chal=null;const f=SOC.friends.find(x=>x.id===to);
+  S.comp={to:to||null,re:re||null,text:'',wpm:f?wpmOf(f):Math.max(8,Math.min(cfg.wpm,25)),busy:false};render()}
+function compIdea(){const z=S.comp,f=SOC.friends.find(x=>x.id===z.to);if(!f)return;const al=allowedOf(f);
+  const ws=wordsFor([...al],2,7);let t='';
+  if(ws.length>=2){const n=2+rnd(2);for(let i=0;i<n;i++){const w=pick(ws);if((t+' '+w).trim().length<=40)t=(t+' '+w).trim()}}
+  else t=Array.from({length:3},()=>Array.from({length:3},()=>pick([...al])).join('')).join(' ');
+  z.text=t;render()}
+function vComp(){const z=S.comp,f=SOC.friends.find(x=>x.id===z.to),al=f?allowedOf(f):'';
   return `<div class="ltop"><button class="iconb" data-a="compclose" aria-label="Fermer">${ic('close')}</button><div class="lq" style="margin:0;font-size:18px">Bouteille à la mer</div></div>
-  <div class="hello" style="margin-top:14px">${mascot('happy','live')}<div class="bubble">Écris ton message, je le transforme en Morse et je le jette à la mer${f?` pour <b>${esc(f.username)}</b>`:''} !</div></div>
+  <div class="hello" style="margin-top:14px">${mascot('happy','live')}<div class="bubble">${f?`<b>${esc(f.username)}</b> lit ${al.length>=41?'tous les caractères':`${al.length} caractères`} et préfère <b>${wpmOf(f)} WPM</b>. Je m'occupe du reste !`:'Choisis à qui je jette la bouteille !'}</div></div>
   <span class="kick">Destinataire</span>
   <div class="fsel" style="margin:10px 0 18px">${SOC.friends.map(x=>`<button class="${x.id===z.to?'on':''}" data-a="compto" data-to="${x.id}">${avatar(x)}${esc(x.username)}</button>`).join('')||'<span class="muted">Ajoute d\'abord un ami.</span>'}</div>
-  <span class="kick">Message (40 caractères max.)</span>
-  <textarea id="ctext" class="mono" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EX : SALUT BIP" style="margin-top:10px;text-transform:uppercase;font-size:20px;letter-spacing:.12em">${esc(z.text)}</textarea>
+  ${f?`<div class="row"><span class="kick">Caractères acceptés</span><button class="ghost" data-a="compidea">${ic('shuffle')}Idée de message</button></div>
+  <div class="okchars">${[...al].map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}
+  <span class="kick" style="display:block;margin-top:16px">Message (40 caractères max.)</span>
+  <textarea id="ctext" class="mono" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${f?esc(pick(wordsFor([...al],2,6))||'EX : SALUT'):'EX : SALUT BIP'}" style="margin-top:10px;text-transform:uppercase;font-size:20px;letter-spacing:.12em">${esc(z.text)}</textarea>
+  <div class="fb bad" id="cbad"></div>
   <div class="out" id="cprev" style="min-height:44px"></div>
-  <div class="set col" style="border:0;padding:16px 0 4px"><div class="row"><span>Vitesse</span><span class="v" id="cwpmv">${z.wpm} WPM</span></div><input type="range" id="cwpm" min="5" max="30" step="1" value="${z.wpm}" style="--p:${pct(z.wpm,5,30)}"></div>
+  <div class="set col" style="border:0;padding:16px 0 4px"><div class="row"><span>Vitesse${f?` <span class="pill ac">préférée : ${wpmOf(f)}</span>`:''}</span><span class="v" id="cwpmv">${z.wpm} WPM</span></div><input type="range" id="cwpm" min="5" max="30" step="1" value="${z.wpm}" style="--p:${pct(z.wpm,5,30)}"></div>
   <button class="btn sec" data-a="cprevplay">${ic('speaker')}Écouter avant d'envoyer</button>
-  <div class="lfoot"><div class="in"><button class="btn" id="csend" data-a="csend" ${z.text&&z.to&&!z.busy?'':'disabled'}>${ic('bottle')}${z.busy?'Envoi…':'Jeter la bouteille à la mer'}</button></div></div>`}
+  <div class="lfoot"><div class="in"><button class="btn" id="csend" data-a="csend" disabled>${ic('bottle')}${z.busy?'Envoi…':'Jeter la bouteille à la mer'}</button></div></div>`}
 function bindComp(){const a=$('#ctext'),s=$('#cwpm');if(!a)return;
-  const upd=()=>{const z=S.comp,v=CLEAN(a.value);if(a.value!==v){const p=a.selectionStart;a.value=v;try{a.setSelectionRange(p,p)}catch{}}
-    z.text=v.trim();$('#cprev').innerHTML=z.text?z.text.split(' ').map(w=>[...w].map(ch=>glyph(M[ch])).join('<span style="display:inline-block;width:10px"></span>')).join('<span style="display:inline-block;width:22px"></span>'):'<span class="muted" style="letter-spacing:0">Aperçu Morse</span>';
-    const b=$('#csend');if(b)b.disabled=!(z.text&&z.to&&!z.busy)};
+  const upd=()=>{const z=S.comp,v=CLEAN(a.value),f=SOC.friends.find(x=>x.id===z.to);if(a.value!==v){const p=a.selectionStart;a.value=v;try{a.setSelectionRange(p,p)}catch{}}
+    z.text=v.trim();const bad=f?badChars(z.text,allowedOf(f)):[];
+    $('#cprev').innerHTML=z.text?z.text.split(' ').map(w=>[...w].map(ch=>`<span class="${bad.includes(ch)?'bad':''}">${glyph(M[ch])}</span>`).join('<span style="display:inline-block;width:10px"></span>')).join('<span style="display:inline-block;width:22px"></span>'):'<span class="muted" style="letter-spacing:0">Aperçu Morse</span>';
+    $('#cbad').textContent=bad.length?`${f.username} n'a pas encore appris : ${bad.join(' ')}`:'';
+    const b=$('#csend');if(b)b.disabled=!(z.text&&z.to&&!z.busy&&!bad.length)};
   a.addEventListener('input',upd);s.addEventListener('input',()=>{S.comp.wpm=+s.value;$('#cwpmv').textContent=s.value+' WPM';s.style.setProperty('--p',pct(+s.value,5,30))});upd()}
 async function cSend(){const z=S.comp;if(!z||z.busy||!z.text||!z.to)return;z.busy=true;stop();
   const b=$('#csend');if(b){b.disabled=true;b.lastChild.textContent='Envoi…'}
   try{await rpc('send_challenge',{p_to:z.to,p_message:z.text,p_wpm:z.wpm,p_reply_to:z.re});const name=nameOf(z.to);
-    S.comp=null;addXP(10);render();bottleThrow(name);socRefresh(false)}
+    S.comp=null;addXP(10);checkBadges({bottle:true});render();bottleThrow(name);socRefresh(false)}
   catch(e){z.busy=false;toast(e.message);render()}}
 
 /* ---- Défi du jour : 5 mots, identiques pour tout le monde, à 15 WPM ---- */
@@ -1280,7 +1501,7 @@ function dailyBoard(){const rows=[];const mine=todayDaily();
   SOC.daily.filter(r=>r.user_id!==SOC.uid).forEach(r=>{const p=SOC.friends.find(f=>f.id===r.user_id);if(p)rows.push({name:p.username,score:r.score,ms:r.time_ms,p})});
   return rows.sort((a,b)=>b.score-a.score||a.ms-b.ms)}
 function startDaily(){stop();const day=dayKey();S.daily={day,items:dailyItems(day),i:0,ok:0,tot:0,st:'ask',typed:'',t0:Date.now(),done:false,replay:!!todayDaily()};render();dAuto()}
-function dPlay(){const z=S.daily;if(z&&!z.done)play(z.items[z.i],{wpm:DAILY_WPM,eff:DAILY_EFF})}
+function dPlay(){const z=S.daily;if(z&&!z.done)play(z.items[z.i],{wpm:DAILY_WPM,eff:DAILY_EFF,clean:true})}
 function dAuto(){const z=S.daily;setTimeout(()=>{if(S.daily===z&&z.st==='ask'){dPlay();const a=$('#dans');a&&a.focus()}},400)}
 function dCheck(){const z=S.daily,el=$('#dans');if(!z||z.st!=='ask'||!el)return;if(!el.value.trim()){toast('Écris le mot entendu');return}stop();
   const typed=el.value.toUpperCase().replace(/\s+/g,'').trim(),w=z.items[z.i];let m=0;[...w].forEach((c,i)=>{if(typed[i]===c)m++});
@@ -1315,16 +1536,17 @@ const boardRows=rows=>rows.map((r,i)=>`<div class="fr ${r.me?'mine':''}"><span c
 
 /* ---- Accueil ---- */
 const UH=['h-ac','h-sea','h-cor','h-lil'];
-const UNAMES=['Premiers signes','Le rythme','Les voyelles','Ça s\'accélère','Mots courts','Ponctuation','Vitesse de croisière','Les chiffres','Oreille fine','Presque pro','Signes rares','Tout l\'alphabet'];
+const UNAMES=['Premiers signes','Le rythme','Les classiques','Ça s’accélère','Premiers mots','Ondes courtes','Le point final','Lettres rares','Signes radio','Les voyelles','La virgule','Premier chiffre','La barre oblique','Les chiffres','Le H piégeux','Presque tout','La question','Le C','Encore des chiffres','Le zéro','Dernière ligne droite'];
 function vPath(){const cur=curNode();let html='',idx=0;
-  for(let u=0;u<NUNITS;u++){const open=unitOpen(u),isCur=cur&&cur.u===u,nw=unitNew(u),hu=UH[u%UH.length];
-    html+=`<div class="unit ${hu} ${isCur?'cur':open?'':'lock'}"><div><span class="kick">Unité ${u+1}${lDone(u)>=3?' · terminée':''}</span><b>${open||isCur?UNAMES[u%UNAMES.length]:'Verrouillée'}</b></div>
-      <div class="uc">${nw.map(c=>`<span>${esc(c)}${glyph(M[c])}</span>`).join('')}</div></div><div class="nodes ${hu}">`;
+  for(let u=0;u<TOTAL_U;u++){const open=unitOpen(u),isCur=cur&&cur.u===u,nw=unitNew(u),hu=UH[u%UH.length],sp=u>=NUNITS?spOf(u):null;
+    if(u===NUNITS)html+=`<div class="phase"><span>Phase 2</span><b>La vitesse</b><small>Mots entiers, indicatifs et phrases radio, de 12 à 30 WPM</small></div>`;
+    html+=`<div class="unit ${hu} ${isCur?'cur':open?'':'lock'}"><div><span class="kick">Unité ${u+1}${lDone(u)>=3?' · terminée':''}</span><b>${open||isCur?(sp?sp.n:UNAMES[u%UNAMES.length]):'Verrouillée'}</b></div>
+      <div class="uc">${sp?`<span class="wpmb">${sp.w}<small>WPM</small></span>`:nw.map(c=>`<span>${esc(c)}${glyph(M[c])}</span>`).join('')}</div></div><div class="nodes ${hu}">`;
     for(let l=0;l<3;l++,idx++){const done=lDone(u)>l,here=isCur&&cur.l===l,avail=open&&(done||here||lDone(u)>=l);
       const x=Math.round(Math.sin(idx*1.05)*62),st=done?'done':here?'cur':avail?'open':'';
       html+=`<div class="nwrap ${here?'here':''}" style="transform:translateX(${x}px)">
-        ${here?`<span class="go">${lDone(u)===0&&u===0?'Commencer':LESSONS[l][0]}</span><span class="pbip ${x>0?'l':'r'}">${mascot('happy','live')}</span>`:''}
-        <button class="node ${st}" ${avail?`data-a="lstart" data-u="${u}" data-l="${l}"`:'disabled'} aria-label="Unité ${u+1}, ${LESSONS[l][0]}">${ic(done?'check':avail?LESSONS[l][1]:'lock')}</button></div>`}
+        ${here?`<span class="go">${lDone(u)===0&&u===0?'Commencer':lessonName(u,l)[0]}</span><span class="pbip ${x>0?'l':'r'}">${mascot('happy','live')}</span>`:''}
+        <button class="node ${st}" ${avail?`data-a="lstart" data-u="${u}" data-l="${l}"`:'disabled'} aria-label="Unité ${u+1}, ${lessonName(u,l)[0]}">${ic(done?'check':avail?lessonName(u,l)[1]:'lock')}</button></div>`}
     html+='</div>'}
   return `<div class="path">${html}</div>`}
 function bipSays(){const cur=curNode(),st=streakNow(),inc=incoming().length,act=S.hero&&S.hero.act;
@@ -1334,7 +1556,9 @@ function bipSays(){const cur=curNode(),st=streakNow(),inc=incoming().length,act=
   const nw=unitNew(cur.u).map(c=>`<b>${esc(c)}</b>`).join(' et ');
   if(cur.u===0&&cur.l===0)return 'Moi c\'est Bip, opérateur radio de la plage. On commence par deux signes : '+nw+'. Prêt ?';
   if(!st)return `Une petite leçon pour lancer ta série ? Au programme : ${nw}.`;
-  return cur.l===0?`Nouveaux caractères en vue : ${nw} !`:`On continue l'unité ${cur.u+1} : ${LESSONS[cur.l][0].toLowerCase()} ${nw}.`}
+  if(cur.u>=NUNITS)return `Phase 2 : on monte à ${spOf(cur.u).w} WPM. Écoute les mots entiers, pas les lettres !`;
+  if(reviewReady())return `${dueChars().length} caractères ont besoin d'une petite révision aujourd'hui.`;
+  return cur.l===0?`Nouveaux caractères en vue : ${nw} !`:`On continue l'unité ${cur.u+1} : ${lessonName(cur.u,cur.l)[0].toLowerCase()} ${nw}.`}
 /* la plage de Bip, à l'heure du joueur ; l'activité de Bip est tirée au hasard une fois par session */
 function heroHTML(){const{ph,h}=skyNow();
   if(!S.hero||S.hero.ph!==ph)S.hero={ph,act:pickAct(ph,true),crab:Math.random()<.35};
@@ -1352,12 +1576,13 @@ function dailyCard(){const dd=todayDaily();let sub='5 mots à 15 WPM · le même
 const bottleCards=()=>incoming().slice(0,3).map(c=>`<div class="card feat h-sea ${c.opened_at?'':'new'}"><span class="fi">${ic('bottle')}</span><div class="t"><b>Bouteille de ${esc(nameOf(c.from_id))}</b><span>${c.opened_at?'À décoder':'Nouvelle ! Elle vient d\'arriver'} · ${c.wpm} WPM</span></div><button class="btn" data-a="bcard" data-id="${c.id}">Ouvrir</button></div>`).join('');
 function vLearn(){const st=streakNow(),L=levelOf(prog.xp),cur=curNode();
   return `${heroHTML()}
-  <div class="statrow"><div><svg class="i fl ${st?'':'off'}" viewBox="0 0 24 24">${ICONS.flame}</svg><div><b>${st}</b><span>jour${st>1?'s':''} de série</span></div></div>
-    <div><svg class="i" viewBox="0 0 24 24" style="color:var(--ac)">${ICONS.bolt}</svg><div><b>${prog.xp}</b><span>points</span></div></div>
+  <div class="statrow"><div><svg class="i fl ${st?'':'off'}" viewBox="0 0 24 24">${ICONS.flame}</svg><div><b>${st}</b><span>${prog.freeze?`série · ${prog.freeze} gel${prog.freeze>1?'s':''}`:`jour${st>1?'s':''} de série`}</span></div></div>
+    <div><svg class="i" viewBox="0 0 24 24" style="color:var(--ac)">${ICONS.bolt}</svg><div style="flex:1;min-width:0"><b>${Math.min(todayPts(),goalPts())}<small style="font-size:12px;color:var(--mu)">/${goalPts()}</small></b><div class="mini"><i style="width:${Math.min(100,todayPts()/goalPts()*100)}%;${todayPts()>=goalPts()?'background:var(--ok)':''}"></i></div></div></div>
     <div><svg class="i" viewBox="0 0 24 24" style="color:var(--sea)">${ICONS.star}</svg><div style="flex:1;min-width:0"><b>Niv. ${L.l}</b><div class="mini"><i style="width:${L.cur/L.need*100}%"></i></div></div></div></div>
-  ${cur?`<button class="btn cta" data-a="lstart" data-u="${cur.u}" data-l="${cur.l}">${ic('play')}${cur.u===0&&cur.l===0?'Commencer':`Continuer · ${LESSONS[cur.l][0]}`}</button>`
+  ${cur?`<button class="btn cta" data-a="lstart" data-u="${cur.u}" data-l="${cur.l}">${ic('play')}${cur.u===0&&cur.l===0?'Commencer':`Continuer · ${lessonName(cur.u,cur.l)[0]}`}</button>${prog.xp<60&&!lDone(0)?`<button class="linkb" data-a="place">Je connais déjà un peu de Morse : test de niveau</button>`:''}`
        :`<button class="btn cta" data-a="tab" data-k="practice">${ic('play')}S'entraîner</button>`}
   ${bottleCards()}
+  ${reviewReady()?`<div class="card feat h-cor"><span class="fi">${ic('replay')}</span><div class="t"><b>Révision du jour</b><span>${dueChars().slice(0,8).join(' ')} · 2 minutes</span></div><button class="btn" data-a="review">Réviser</button></div>`:''}
   ${dailyCard()}
   <h2>Parcours</h2>
   ${vPath()}`}
@@ -1378,6 +1603,7 @@ function vPractice(){const lv=prog.lv,n=KOCH.length;
   </div>
   ${weakCard()}
   <h2>Réception</h2><div class="modes">
+    ${mode('icr','x',ic('bolt'),'Réflexe','Reconnaître chaque caractère en moins d\'une seconde. '+(prog.best.icr?`Record : ${prog.best.icr} ms`:'Chrono de plus en plus serré'),'h-ac',1)}
     ${mode('sess','letters','A–Z','Lettres','Groupes de 4 lettres','h-sea')}
     ${mode('sess','digits','0–9','Chiffres','Chiffres et ponctuation','h-lil')}
     ${mode('sess','words','MOT','Mots','Vocabulaire radio','h-cor')}
@@ -1389,7 +1615,8 @@ function vPractice(){const lv=prog.lv,n=KOCH.length;
     ${mode('quiz','qso','QSO','CW QSO','Écoute un contact et réponds','h-lil')}</div>
   <h2>Outils</h2><div class="modes">
     ${mode('tab','tr','A⇄·−','Traducteur','Texte ↔ Morse, lecture à voix haute','h-sea',1)}
-    ${mode('tab','key','KEY','Manipulateur','Clé droite, mono-levier ou iambique','h-cor',1)}</div>
+    ${mode('tab','key','KEY','Manipulateur','Clé droite, mono-levier ou iambique · compatible adaptateurs USB','h-cor',1)}
+    ${mode('tab','mic',ic('practice'),'Décodeur micro','Fais écouter du vrai Morse à Bip, il l\'écrit en texte','h-lil',1)}</div>
   <h2>Référence</h2>
   <div class="card"><details><summary>Table complète des caractères${ic('chev')}</summary>
     <div class="tbl">${Object.keys(M).filter(k=>k.length===1).map(k=>`<button data-a="hear" data-t="${esc(k)}"><span>${esc(k)}</span>${glyph(M[k])}</button>`).join('')}</div>
@@ -1401,7 +1628,7 @@ function vPractice(){const lv=prog.lv,n=KOCH.length;
 function vFriends(){
   if(!SOC.on)return `<h1>Amis</h1><p class="sub">Défie-les avec des bouteilles à la mer.</p>
     <div class="card empty">${mascot('sad')}<b>Les fonctions en ligne ne sont pas activées</b><p class="note">Il manque la configuration Supabase dans <span class="mono">www/config.js</span>.</p></div>
-    <h2>Mes statistiques</h2>${progCard()}`;
+    ${meCards()}`;
   if(!SOC.me&&SOC.auth&&SOC.auth.mode==='login')return `<h1>Amis</h1>
     <div class="hello">${mascot('idle','live')}<div class="bubble">Content de te revoir ! Entre ton code de récupération et je retrouve tout.</div></div>
     ${recovLogin()}<button class="btn sec" data-a="acancel">Retour</button>`;
@@ -1412,7 +1639,7 @@ function vFriends(){
       <button class="btn" data-a="join" ${SOC.busy?'disabled':''}>${SOC.busy?'Création…':'Créer mon profil'}</button>
       <p class="note">Pas besoin d'e-mail pour commencer. Tes amis verront ton pseudo et ta progression.</p></div>
     <button class="btn sec" data-a="alogin">${ic('lock')}J'ai déjà un compte</button>
-    <h2>Mes statistiques</h2>${progCard()}`;
+    ${meCards()}`;
   const me=SOC.me,inc=incoming(),sent=SOC.ch.filter(c=>c.from_id===SOC.uid).slice(0,6),got=SOC.ch.filter(c=>c.to_id===SOC.uid&&c.completed_at).slice(0,4),board=dailyBoard();
   const st=c=>c.completed_at?`<span class="pill ok">décodée · ${c.score} %</span>`:c.opened_at?`<span class="pill ac">ramassée</span>`:`<span class="pill">en mer</span>`;
   return `<h1>Amis</h1><p class="sub">${SOC.friends.length?`${SOC.friends.length} ami${SOC.friends.length>1?'s':''} sur la plage`:'Invite tes amis avec ton code'}</p>
@@ -1420,21 +1647,23 @@ function vFriends(){
   <div class="card pcard ${AVH[hueIdx(me)]}"><div class="ban"></div><div class="pin"><div class="me">${avatar(me,'lg')}<div style="flex:1;min-width:0;padding-bottom:2px"><b>${esc(me.username)}</b><div class="muted">Niv. ${levelOf(prog.xp).l} · ${levelOf(prog.xp).rank}</div></div>
     <button class="iconb" data-a="socref" aria-label="Actualiser">${ic('replay')}</button></div>
     <div class="code"><div><span class="kick">Mon code ami</span><br><b>${esc(me.friend_code)}</b></div><button class="ghost" data-a="sharecode">${ic(navigator.share?'share':'copy')}${navigator.share?'Partager':'Copier'}</button></div></div></div>
+  ${prefsCard()}
   ${recovCard()}
   <h2>Ajouter un ami</h2>
   <div class="addf"><input type="text" id="fcode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="CODE"><button class="btn" data-a="addf">${ic('plus')}Ajouter</button></div>
   ${inc.length?`<h2>Bouteilles reçues</h2>${bottleCards()}`:''}
   <h2>Mes amis · ${SOC.friends.length}</h2>
-  ${SOC.friends.length?`<div class="card flush">${SOC.friends.map(f=>`<div class="fr">${avatar(f)}<div class="t"><b>${esc(f.username)}</b><span>Niv. ${f.level} · série ${f.streak} · ${f.chars}/41 caractères</span></div>
+  ${SOC.friends.length?`<div class="card flush">${SOC.friends.map(f=>`<div class="fr">${avatar(f)}<div class="t"><b>${esc(f.username)}</b><span>Niv. ${f.level} · série ${f.streak} · reçoit ${allowedOf(f).length} car. à ${wpmOf(f)} WPM</span></div>
       <button class="ghost" data-a="comp" data-to="${f.id}" aria-label="Défier ${esc(f.username)}">${ic('bottle')}Défier</button></div>`).join('')}</div>
     <button class="btn sec" data-a="comp">${ic('bottle')}Écrire une bouteille</button>`
     :`<div class="card empty">${mascot('idle','live')}<b>Pas encore d'amis</b><p class="note">Partage ton code ami ou entre celui d'un ami ci-dessus.</p></div>`}
+  ${leagueCard()}
   <h2>Défi du jour · classement</h2>
   ${board.length?`<div class="card flush">${boardRows(board)}</div>`:`<div class="card feat"><span class="fi">${ic('cal')}</span><div class="t"><b>Personne n'a encore joué</b><span>Sois le premier aujourd'hui</span></div><button class="btn" data-a="daily">Jouer</button></div>`}
   ${sent.length||got.length?`<h2>Historique des bouteilles</h2><div class="card flush">
     ${sent.map(c=>`<div class="fr"><span class="fi" style="color:var(--mu)">${ic('bottle')}</span><div class="t"><b>Pour ${esc(nameOf(c.to_id))}</b><span class="mono">${esc(c.message)}</span></div>${st(c)}</div>`).join('')}
     ${got.map(c=>`<div class="fr"><span class="fi" style="color:var(--ac)">${ic('bottle')}</span><div class="t"><b>De ${esc(nameOf(c.from_id))}</b><span class="mono">${esc(c.message)}</span></div><span class="pill ok">${c.score} %</span></div>`).join('')}</div>`:''}
-  <h2>Mes statistiques</h2>${progCard()}`}
+  ${meCards()}`}
 async function addFriend(){const el=$('#fcode'),code=el?el.value.trim().toUpperCase():'';if(code.length!==6){toast('Le code ami fait 6 caractères');return}
   try{const f=await rpc('add_friend',{p_code:code});toast(`${f.username} est maintenant ton ami !`);await socRefresh(false)}catch(e){toast(e.message)}}
 function shareCode(){const c=SOC.me&&SOC.me.friend_code;if(!c)return;const txt=`Ajoute-moi sur MorseLab ! Mon code ami : ${c}`;
@@ -1580,11 +1809,21 @@ async function padLoop(){if(pad.run)return;pad.run=true;const iam=()=>cfg.keyer=
     const sq=d&&h;if(el==='.')pad.ditL=false;else pad.dahL=false;last=el;await send(el);
     if(iam()&&sq&&!(pad.dit||pad.dah||pad.ditL||pad.dahL)){const o=last==='.'?'-':'.';last=o;await send(o)}}
   pad.run=false}
-document.addEventListener('keydown',e=>{if(S.tab!=='key'||S.sess||S.quiz||e.repeat||!KB.sd)return;
-  if(e.code==='Space'&&cfg.keyer==='straight'){e.preventDefault();KB.sd()}
-  else if(cfg.keyer!=='straight'&&(e.key==='z'||e.key==='Z'))KB.pDown('dit');else if(cfg.keyer!=='straight'&&(e.key==='x'||e.key==='X'))KB.pDown('dah')});
-document.addEventListener('keyup',e=>{if(S.tab!=='key'||S.sess||S.quiz||!KB.su)return;
-  if(e.code==='Space'&&cfg.keyer==='straight')KB.su();else if(e.key==='z'||e.key==='Z')KB.pUp('dit');else if(e.key==='x'||e.key==='X')KB.pUp('dah')});
+/* Clavier et adaptateurs de manipulateur (USB/Bluetooth, ils se présentent comme un clavier) :
+   clé droite = barre d'espace ou Ctrl ; palettes = Z/X, [ / ] ou Ctrl gauche / Ctrl droit */
+const DIT_K=['KeyZ','BracketLeft','ControlLeft'],DAH_K=['KeyX','BracketRight','ControlRight'];
+const sendItem=()=>S.les&&!S.les.done&&S.les.st==='ask'&&lItem().t==='send';
+document.addEventListener('keydown',e=>{
+  if(S.icr&&S.icr.st==='go'&&e.key.length===1){const i=S.icr.o.indexOf(e.key.toUpperCase());if(i>=0){e.preventDefault();icrAns(i)}return}
+  if(sendItem()&&SEND_KEYS.includes(e.code)){e.preventDefault();if(!e.repeat)sendDown();return}
+  if(S.tab!=='key'||busyView()||e.repeat||!KB.sd||(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)))return;
+  if(cfg.keyer==='straight'){if(SEND_KEYS.includes(e.code)){e.preventDefault();KB.sd()}}
+  else if(DIT_K.includes(e.code)){e.preventDefault();KB.pDown(cfg.swap?'dah':'dit')}else if(DAH_K.includes(e.code)){e.preventDefault();KB.pDown(cfg.swap?'dit':'dah')}});
+document.addEventListener('keyup',e=>{
+  if(sendT0!=null&&SEND_KEYS.includes(e.code)){sendUp();return}
+  if(S.tab!=='key'||busyView()||!KB.su)return;
+  if(cfg.keyer==='straight'){if(SEND_KEYS.includes(e.code))KB.su()}
+  else if(DIT_K.includes(e.code))KB.pUp(cfg.swap?'dah':'dit');else if(DAH_K.includes(e.code))KB.pUp(cfg.swap?'dit':'dah')});
 
 /* ---- Traducteur ---- */
 const toMorse=t=>String(t).toUpperCase().trim().split(/\s+/).filter(Boolean).map(w=>tokenize(w).filter(c=>M[c]).map(c=>M[c]).join(' ')).filter(Boolean).join(' / ');
@@ -1604,7 +1843,7 @@ function bindTr(){const a=$('#trt'),b=$('#trm2');
   a.addEventListener('input',u1);b.addEventListener('input',u2);b.value=S.tr.m2;u1();u2()}
 
 /* ---- Réglages ---- */
-const fmt=(k,v)=>k==='wpm'||k==='eff'?`${v} WPM`:k==='tone'?`${v} Hz`:k==='vol'?`${Math.round(v*100)} %`:v;
+const fmt=(k,v)=>k==='wpm'||k==='eff'?`${v} WPM`:k==='tone'?`${v} Hz`:k==='vol'||k==='qrn'?`${Math.round(v*100)} %`:v;
 const pct=(v,mn,mx)=>`${(v-mn)/(mx-mn)*100}%`;
 function vSet(){
   const sl=(k,l,mn,mx,st)=>`<div class="set col"><div class="row"><span>${l}</span><span class="v" id="lab-${k}">${fmt(k,cfg[k])}</span></div><input type="range" data-cfg="${k}" min="${mn}" max="${mx}" step="${st}" value="${cfg[k]}" style="--p:${pct(cfg[k],mn,mx)}"></div>`;
@@ -1614,28 +1853,188 @@ function vSet(){
   <h2>Sorties</h2><div class="card">${tg('audio','Son',isIOS&&!native?'Coupé si l\'iPhone est en mode silencieux':'')}${sl('tone','Tonalité',400,900,10)}${sl('vol','Volume',0,1,.05)}${tg('vib','Vibration',!native&&!navigator.vibrate?'Non disponible dans ce navigateur':'')}${tg('flash','Flash d\'écran')}${tg('torch','Lampe torche',native?'':'Disponible uniquement dans l\'app')}
   <button class="btn sec" data-a="test">${ic('play')}Tester · CQ</button></div>
   <h2>Manipulateur</h2><div class="card"><div class="set"><span>Mode</span><select data-cfg="keyer">${KMODES.map(([k,l])=>`<option value="${k}" ${cfg.keyer===k?'selected':''}>${l}</option>`).join('')}</select></div>${tg('swap','Inverser les palettes')}</div>
+  <h2>Conditions réelles</h2><div class="card">
+  <p class="note" style="margin:0 0 6px">Comme à la radio : utile pour ne pas être surpris le jour où tu écoutes une vraie bande.</p>
+  ${sl('qrn','Bruit de fond (QRN)',0,1,.05)}${tg('qsb','Évanouissements (QSB)','Le signal monte et descend')}${tg('qrm','Station parasite (QRM)','Une autre station émet à côté')}
+  <button class="btn sec" data-a="testcond">${ic('play')}Écouter un exemple</button></div>
+  <h2>Objectif et rappels</h2><div class="card">
+  <div class="set"><span>Objectif du jour</span><select data-cfg="goal">${[[20,'Tranquille · 20 pts'],[50,'Régulier · 50 pts'],[100,'Sérieux · 100 pts'],[200,'Intense · 200 pts']].map(([v,l])=>`<option value="${v}" ${+cfg.goal===v?'selected':''}>${l}</option>`).join('')}</select></div>
+  ${tg('remind','Rappel quotidien',native?'Bip te rappelle de pratiquer (et de garder ta série)':'Disponible dans l\'app installée')}
+  ${cfg.remind?`<div class="set"><span>Heure du rappel</span><select data-cfg="remindH">${[8,12,17,18,19,20,21].map(h=>`<option value="${h}" ${+cfg.remindH===h?'selected':''}>${h} h</option>`).join('')}</select></div>`:''}
+  </div>
   <h2>Entraînement</h2><div class="card">
   ${tg('hint','Indice','Affiche le nombre de caractères à trouver')}
   <button class="btn sec" data-a="reset">Réinitialiser la progression</button></div>
   <div class="foot">${LOGO}<span>Rien n'est envoyé en ligne sans profil Amis</span></div>`}
-document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.cfg;if(!k)return;
+document.addEventListener('input',e=>{if(e.target.id==='bpwpm'&&S.bp){const v=+e.target.value;S.bp.wpm=v;$('#bpwpmv').textContent=v+' WPM';e.target.style.setProperty('--p',pct(v,5,30));return}
+  const k=e.target.dataset&&e.target.dataset.cfg;if(!k)return;
   const t=e.target;cfg[k]=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;
   if(k==='wpm'&&cfg.eff>cfg.wpm)cfg.eff=cfg.wpm;if(k==='eff'&&cfg.eff>cfg.wpm)cfg.wpm=cfg.eff;
   if(k==='torch'&&cfg.torch&&hasTorch())torchTest();
+  if(k==='goal'||k==='remindH')cfg[k]=+t.value;
+  if(k==='remind'){saveCfg();if(cfg.remind)enableReminder();else scheduleReminder();render();return}
+  if(k==='remindH'){saveCfg();scheduleReminder();return}
   if(t.type==='range')t.style.setProperty('--p',pct(+t.value,+t.min,+t.max));
   saveCfg();const l=$('#lab-'+k);if(l)l.textContent=fmt(k,cfg[k])});
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.cfg;if(k==='wpm'||k==='eff'||k==='keyer')render()});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.cfg;if(k==='wpm'||k==='eff'||k==='keyer'||k==='goal')render()});
+
+/* ============ MOTIVATION : objectif du jour, gel de série, succès, garde-robe de Bip, ligue, rappels ============ */
+const todayPts=()=>prog.days[dayKey()]||0;
+const goalPts=()=>+cfg.goal||50;
+const gapDays=()=>prog.last?dayN()-dayN(prog.last):99;
+/* série : un « gel » (gagné tous les 7 jours de série, 2 max) couvre un jour manqué */
+function bumpStreak(t){if(prog.last===t)return;const g=gapDays(),fz=prog.freeze||0;
+  if(g===1)prog.streak++;
+  else if(g>1&&g-1<=fz&&prog.streak>0){prog.freeze=fz-(g-1);prog.streak++;setTimeout(()=>toast(`Gel de série utilisé : ta série de ${prog.streak} jours est sauvée !`),600)}
+  else prog.streak=1;
+  prog.last=t;
+  if(prog.streak%7===0&&(prog.freeze||0)<2){prog.freeze=(prog.freeze||0)+1;setTimeout(()=>toast(`${prog.streak} jours ! Tu gagnes un gel de série.`),1800)}}
+function goalCheck(before){const g=goalPts(),now=todayPts();
+  if(before<g&&now>=g){(prog.goals||(prog.goals={}))[dayKey()]=1;const k=Object.keys(prog.goals).sort();while(k.length>60)delete prog.goals[k.shift()];
+    setTimeout(()=>{toast('Objectif du jour atteint ! Bip est fier de toi.');sfx(true)},900)}}
+
+/* ---- succès ---- */
+const BADGES=[
+  ['first','Premier pas','Termine ta première leçon',()=>Object.keys(prog.path).length>0],
+  ['streak3','Bon départ','3 jours de série',()=>prog.streak>=3],
+  ['streak7','Une semaine !','7 jours de série',()=>prog.streak>=7],
+  ['streak30','Inarrêtable','30 jours de série',()=>prog.streak>=30],
+  ['chars10','Dix signes','10 caractères débloqués',()=>prog.lv>=10],
+  ['alpha','Alphabet complet','Les 41 caractères',()=>prog.lv>=41],
+  ['perfect','Sans faute','Une leçon à 100 %',x=>x.les&&x.les.perfect],
+  ['goal7','Assidu','Objectif du jour atteint 7 fois',()=>Object.keys(prog.goals||{}).length>=7],
+  ['icr','Réflexes','Réflexe : 15 sur 20 ou plus',x=>x.icr&&x.icr.ok>=15],
+  ['speed20','20 WPM','Une unité de vitesse à 20 WPM',()=>SP.some((sp,i)=>sp.w>=20&&lDone(NUNITS+i)>=3)],
+  ['speed30','Maître CW','La dernière unité du parcours',()=>lDone(TOTAL_U-1)>=3],
+  ['bottle','Marin','Envoie une bouteille à la mer',x=>x.bottle],
+  ['decode','Déchiffreur','Une bouteille décodée à 100 %',x=>x.decode===100],
+  ['mic','Grandes oreilles','Décode du vrai Morse au micro',x=>x.mic],
+  ['night','Oiseau de nuit','Une leçon après 22 h',x=>x.les&&new Date().getHours()>=22],
+  ['early','Lève-tôt','Une leçon avant 7 h',x=>x.les&&new Date().getHours()<7]];
+function checkBadges(x={}){const b=prog.badges||(prog.badges={}),got=[];
+  BADGES.forEach(([id,n,,f])=>{if(b[id])return;let ok=false;try{ok=!!f(x)}catch{}if(ok){b[id]=dayKey();got.push(n)}});
+  if(got.length){saveProg();setTimeout(()=>{toast('Nouveau succès : '+got.join(', '));sfx(true);if(!busyView()&&S.tab==='friends')render()},500)}}
+const MEDAL=on=>`<svg viewBox="0 0 40 46" class="medal" aria-hidden="true"><path d="M11 0h8l-3 15h-8zM29 0h-8l3 15h8z" fill="${on?'#EF7D61':'#3C362F'}"/><circle cx="20" cy="28" r="15" fill="${on?'#F4A93B':'#25211C'}" stroke="${on?'#A5651A':'#3C362F'}" stroke-width="3"/><path d="m20 20 2.4 5 5.4.6-4 3.7 1.1 5.3L20 32l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="${on?'#FFF3D6':'#3C362F'}"/></svg>`;
+function badgesCard(){const b=prog.badges||{},n=BADGES.filter(x=>b[x[0]]).length;
+  return `<h2>Succès · ${n}/${BADGES.length}</h2><div class="badges">${BADGES.map(([id,nm,d])=>`<div class="bdg ${b[id]?'on':''}">${MEDAL(!!b[id])}<b>${nm}</b><span>${d}</span></div>`).join('')}</div>`}
+
+/* ---- garde-robe de Bip : chaque tenue se débloque avec un succès ---- */
+const WEAR=[['none','Tête nue',null],['cap','Casquette','first'],['tuque','Tuque','streak3'],['bow','Nœud papillon','bottle'],['straw','Chapeau de paille','perfect'],['pirate','Bandana','icr'],['top','Haut-de-forme','alpha'],['crown','Couronne','speed30']];
+const WEAR_SVG={
+  cap:'<path d="M32 40c0-16 12-25 28-25s28 9 28 25z" fill="#62BDB4"/><path d="M58 37c16-1 32 2 42 7-11 4-28 4-42 0z" fill="#2C7770"/><circle cx="60" cy="16" r="3" fill="#2C7770"/>',
+  tuque:'<path d="M30 42c0-19 13-29 30-29s30 10 30 29z" fill="#EF7D61"/><path d="M36 26h48M33 34h54" stroke="#F4EDE0" stroke-width="3.5" opacity=".9"/><rect x="27" y="37" width="66" height="10" rx="5" fill="#C9583F"/><circle cx="60" cy="11" r="7.5" fill="#F4EDE0"/>',
+  bow:'<g transform="translate(60 101)"><path d="M0 0-13-8V8zM0 0l13-8V8z" fill="#EF7D61"/><circle r="3.6" fill="#C9583F"/></g>',
+  straw:'<ellipse cx="60" cy="38" rx="47" ry="8.5" fill="#E9C46A"/><path d="M37 38c0-15 10-22 23-22s23 7 23 22z" fill="#F2D488"/><rect x="37" y="30" width="46" height="5.5" fill="#EF7D61"/>',
+  pirate:'<path d="M25 46c4-24 20-34 35-34s31 10 35 34c-22-7-48-7-70 0z" fill="#E0634A"/><g fill="#FFF3E2"><circle cx="46" cy="30" r="2.2"/><circle cx="64" cy="22" r="2.2"/><circle cx="78" cy="33" r="2.2"/><circle cx="55" cy="38" r="1.8"/></g><path d="M93 42l13 5-11 6z" fill="#C9583F"/>',
+  top:'<rect x="38" y="-4" width="44" height="38" rx="4" fill="#2A2420"/><rect x="38" y="24" width="44" height="7" fill="#EF7D61"/><rect x="27" y="32" width="66" height="8" rx="4" fill="#2A2420"/>',
+  crown:'<path d="M35 39 31 13l15 11 14-19 14 19 15-11-4 26z" fill="#F4C542" stroke="#C99A1E" stroke-width="2.4" stroke-linejoin="round"/><circle cx="60" cy="27" r="3.4" fill="#EF7D61"/><circle cx="44" cy="31" r="2.4" fill="#62BDB4"/><circle cx="76" cy="31" r="2.4" fill="#62BDB4"/>'};
+const wearOk=k=>{const w=WEAR.find(x=>x[0]===k);return !!w&&(!w[2]||!!(prog.badges||{})[w[2]])};
+function wearCard(){const cur=cfg.wear||'none';
+  return `<h2>Garde-robe de Bip</h2><div class="card"><div class="wear"><div class="wbip">${mascot('happy','live',{wear:cur})}</div>
+    <div class="wlist">${WEAR.map(([k,n,b])=>{const ok=wearOk(k),bn=b&&(BADGES.find(x=>x[0]===b)||[])[1];
+      return `<button class="${cur===k?'on':''} ${ok?'':'off'}" data-a="wear" data-k="${k}" ${ok?'':`title="Succès « ${esc(bn)} »"`}>${ok?'':ic('lock')}${n}</button>`}).join('')}</div></div>
+    <p class="note">Les tenues se débloquent avec les succès.</p></div>`}
+
+/* ---- ligue de la semaine (lundi → dimanche) ---- */
+function weekKey(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),dw=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dw);
+  const y=t.getUTCFullYear();return y+'-W'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')}
+function weekXP(){const wk=weekKey();let s=0;for(const k in prog.days){const[y,m,d]=k.split('-').map(Number);if(weekKey(new Date(y,m-1,d))===wk)s+=prog.days[k]}return s}
+function leagueCard(){if(!SOC.me)return '';const wk=weekKey(),dl=(7-new Date().getDay())%7;
+  const rows=[{p:SOC.me,xp:weekXP(),me:true},...SOC.friends.map(f=>({p:f,xp:f.week_key===wk?f.week_xp||0:0}))].sort((a,b)=>b.xp-a.xp);
+  return `<h2>Ligue de la semaine</h2><div class="card flush">${rows.map((r,i)=>`<div class="fr ${r.me?'mine':''}"><span class="rk">${i+1}</span>${avatar(r.p)}<div class="t"><b>${esc(r.p.username)}${r.me?' (toi)':''}</b><span>${i===0&&r.xp?'En tête de la ligue':r.xp?`${rows[0].xp-r.xp} pts derrière`:'Pas encore de points cette semaine'}</span></div><span class="sc">${r.xp}<small style="font-size:12px;color:var(--mu)"> pts</small></span></div>`).join('')}
+    <p class="note" style="padding:0 16px 14px">Nouvelle semaine ${dl===0?'cette nuit':`dans ${dl} jour${dl>1?'s':''}`} (lundi). Toutes les activités rapportent des points.</p></div>`}
+const meCards=()=>`<h2>Mes statistiques</h2>${progCard()}${badgesCard()}${wearCard()}`;
+
+/* ---- rappels quotidiens (notifications locales, app Android / iOS) ---- */
+let LN=null;if(native)try{LN=Cap.registerPlugin('LocalNotifications')}catch{}
+let remT=null;const scheduleSoon=()=>{clearTimeout(remT);remT=setTimeout(scheduleReminder,1500)};
+async function scheduleReminder(){if(!LN)return;try{await LN.cancel({notifications:[{id:101},{id:102}]})}catch{}
+  if(!cfg.remind)return;
+  const now=new Date(),h=+cfg.remindH||19,done=prog.last===dayKey(),at=new Date();at.setHours(h,0,0,0);if(done||at<=now)at.setDate(at.getDate()+1);
+  const st=done?prog.streak:streakNow();
+  const body=st>1?pick([`Ta série de ${st} jours compte sur toi ! Une leçon de 3 minutes suffit.`,`${st} jours d'affilée… on continue ? Bip a préparé ta leçon.`])
+    :pick(['Bip a préparé ta leçon du jour. Trois minutes, promis !','Une bouteille t\'attend peut-être sur la plage de Bip…','Dit-dah ! C\'est l\'heure de ta pratique du jour.']);
+  const later=new Date(at);later.setDate(later.getDate()+2);
+  try{await LN.schedule({notifications:[
+    {id:101,title:'MorseLab',body,schedule:{at,allowWhileIdle:true},smallIcon:'ic_stat_morse',iconColor:'#F4A93B'},
+    {id:102,title:'Bip s\'ennuie de toi',body:'La plage est bien calme sans tes dits et tes dahs. On s\'y remet ?',schedule:{at:later,allowWhileIdle:true},smallIcon:'ic_stat_morse',iconColor:'#F4A93B'}]})}catch(e){}}
+async function enableReminder(){if(!LN){toast('Les rappels fonctionnent dans l\'app installée');cfg.remind=false;saveCfg();render();return}
+  try{const p=await LN.requestPermissions();if(p.display!=='granted'){cfg.remind=false;saveCfg();render();toast('Notifications refusées dans les réglages du téléphone');return}}catch{}
+  scheduleReminder();toast(`Rappel programmé à ${+cfg.remindH||19} h`)}
+
+/* ============ DÉCODEUR MICRO : écouter du vrai Morse et l'afficher en texte ============
+   Banc de filtres de Goertzel (350–1200 Hz) par blocs de 256 échantillons : on suit la fréquence la plus présente,
+   l'enveloppe est comparée à un seuil adaptatif (bruit de fond / crête), puis les durées sont classées
+   en point / trait avec une estimation continue de la vitesse. */
+const MIC_F=Array.from({length:18},(_,i)=>350+i*50);
+function micNew(sr){return{sr,n:256,acc:MIC_F.map(()=>0),bi:-1,nf:1e-4,pk:1e-3,on:false,cnt:0,pend:0,run:0,dot:90,hist:[],elD:[],out:'',el:'',spaced:true,lvl:0,freq:0,chars:0}}
+function goertzel(x,f,sr){const k=2*Math.cos(2*Math.PI*f/sr);let s1=0,s2=0;for(let i=0;i<x.length;i++){const s0=x[i]+k*s1-s2;s2=s1;s1=s0}return Math.sqrt(Math.max(0,s1*s1+s2*s2-k*s1*s2))/x.length}
+function micBlock(m,x){const ms=m.n/m.sr*1000,mags=MIC_F.map(f=>goertzel(x,f,m.sr));
+  mags.forEach((v,i)=>m.acc[i]=m.acc[i]*.985+v);let bi=0;m.acc.forEach((v,i)=>{if(v>m.acc[bi])bi=i});m.bi=bi;m.freq=MIC_F[bi];
+  const v=Math.max(mags[bi],bi>0?mags[bi-1]*.7:0,bi<mags.length-1?mags[bi+1]*.7:0);
+  m.blk=(m.blk||0)+1;
+  /* bruit de fond : appris vite au début, puis lentement, et seulement entre les sons */
+  if(m.blk<12){m.nf=m.blk===1?v:m.nf*.7+v*.3;m.pk=m.nf*2}else if(v<m.nf)m.nf=m.nf*.8+v*.2;else if(!m.on)m.nf=m.nf*.995+v*.005;m.pk=v>m.pk&&v>m.nf*4?m.pk*.6+v*.4:Math.max(m.pk*.996,m.nf*2);
+  m.lvl=Math.min(1,(v-m.nf)/Math.max(1e-9,m.pk-m.nf));
+  const snr=m.pk>m.nf*4,want=snr&&(m.on?v>m.nf+(m.pk-m.nf)*.25:v>m.nf*4&&v>m.nf+(m.pk-m.nf)*.42);
+  /* anti-rebond : il faut 2 blocs de suite (≈ 11 ms) pour changer d'état */
+  if(want!==m.on){m.pend++;if(m.pend>=2){micEdge(m,m.run+ms*(m.pend-1));m.on=want;m.run=ms*m.pend;m.pend=0}else return}
+  else{m.pend=0;m.run+=ms}
+  if(!m.on){if(m.el&&m.run>m.dot*2.5)micFlush(m);if(!m.spaced&&m.run>m.dot*6){m.out+=' ';m.spaced=true}}}
+function micEdge(m,d){if(m.on){/* fin d'un son */if(d<m.dot*.3)return;
+    /* frontière point/trait : entre les deux groupes de durées récentes dès qu'on en a vu des deux sortes */
+    const h=m.hist;h.push(d);if(h.length>16)h.shift();const mn=Math.min(...h),mx=Math.max(...h);
+    const thr=mx/mn>=2?Math.sqrt(mn*mx):m.dot*2,sym=d<thr?'.':'-';m.el+=sym;m.elD.push(d);m.thr=thr;
+    const di=h.filter(x=>x<thr),da=h.filter(x=>x>=thr),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+    m.dot=Math.min(300,Math.max(25,di.length?avg(di):da.length?avg(da)/3:m.dot))}
+  else{/* fin d'un silence */if(m.el&&d>m.dot*2.5)micFlush(m)}}
+function micFlush(m){/* reclassement de la lettre avec la frontière la plus récente (corrige les premières lettres) */
+  if(m.thr&&m.elD.length===m.el.length)m.el=m.elD.map(d=>d<m.thr?'.':'-').join('');m.elD=[];
+  m.out+=disp(REV[m.el]||'?');m.el='';m.spaced=false;m.chars++;if(m.out.length>400)m.out=m.out.slice(-300)}
+function micFeed(m,data){/* découpe un flux en blocs de 256 */m.buf=m.buf?m.buf:new Float32Array(0);
+  const all=new Float32Array(m.buf.length+data.length);all.set(m.buf);all.set(data,m.buf.length);let i=0;
+  for(;i+m.n<=all.length;i+=m.n)micBlock(m,all.subarray(i,i+m.n));m.buf=all.slice(i)}
+
+const MIC={on:false,m:null,stream:null,ctx:null,raf:0};
+async function micStart(){if(MIC.on)return;
+  try{MIC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){toast('Micro refusé : autorise-le dans les réglages du téléphone');return}
+  const C=window.AudioContext||window.webkitAudioContext;MIC.ctx=new C();const src=MIC.ctx.createMediaStreamSource(MIC.stream);
+  const sp=MIC.ctx.createScriptProcessor(1024,1,1),z=MIC.ctx.createGain();z.gain.value=0;
+  MIC.m=micNew(MIC.ctx.sampleRate);MIC.m.out=MIC.keep||'';
+  sp.onaudioprocess=e=>{if(MIC.m)micFeed(MIC.m,e.inputBuffer.getChannelData(0))};
+  src.connect(sp);sp.connect(z);z.connect(MIC.ctx.destination);MIC.on=true;render();micLoop()}
+function micStop(){if(!MIC.on)return;MIC.on=false;cancelAnimationFrame(MIC.raf);
+  try{MIC.stream.getTracks().forEach(t=>t.stop())}catch{}try{MIC.ctx.close()}catch{}
+  if(MIC.m){MIC.keep=MIC.m.out;if(MIC.m.chars>=5)checkBadges({mic:true})}MIC.m=null;if(S.tab==='mic')render()}
+function micLoop(){const m=MIC.m;if(!MIC.on||!m)return;
+  const o=$('#micout'),l=$('#micl'),f=$('#micf');
+  if(o)o.innerHTML=`${esc(m.out)}${m.el?`<span class="pend">${glyph(m.el)}</span>`:''}`||'<span style="color:var(--mu2);font:15px var(--sans);letter-spacing:0">J\'écoute…</span>';
+  if(l)l.style.width=Math.round(m.lvl*100)+'%';if(l)l.classList.toggle('on',m.on);
+  if(f)f.textContent=`${m.freq} Hz · environ ${Math.round(1200/m.dot)} WPM`;
+  MIC.raf=requestAnimationFrame(micLoop)}
+function vMic(){return `<h1>Décodeur micro</h1><p class="sub">Approche le téléphone d'une radio, d'une vidéo ou d'un ami qui joue du Morse.</p>
+  <div class="card rig"><i class="screw" style="left:7px;top:7px"></i><i class="screw" style="right:7px;top:7px"></i>
+    <div class="row"><span class="kick">${MIC.on?'À l\'écoute':'Arrêté'}</span><span class="kick" id="micf"></span></div>
+    <div class="lcd" id="micout" style="margin-top:10px;min-height:130px">${MIC.on?'':esc(MIC.keep||'')||'<span style="color:var(--mu2);font:15px var(--sans);letter-spacing:0">Le texte décodé apparaît ici</span>'}</div>
+    <div class="meter"><i id="micl"></i></div>
+    <div class="btns"><button class="btn" data-a="micgo">${ic(MIC.on?'stop':'play')}${MIC.on?'Arrêter':'Écouter'}</button><button class="btn sec" data-a="micclr">${ic('erase')}Effacer</button></div></div>
+  <div class="hello">${mascot(MIC.on?'idle':'happy','live')}<div class="bubble">Je marche mieux avec un son clair entre 400 et 1 200 Hz, jusqu'à environ 30 WPM. Je m'adapte tout seul à la vitesse !</div></div>`}
 
 /* ============ ACTIONS ============ */
 const A={
-  tab:d=>{stop();S.sess=null;S.quiz=null;S.les=null;S.daily=null;S.chal=null;S.comp=null;S.tab=d.k;if(d.k==='friends'&&SOC.uid&&Date.now()-SOC.last>15000)socRefresh(false);render();window.scrollTo(0,0)},
+  micgo:()=>MIC.on?micStop():micStart(),micclr:()=>{MIC.keep='';if(MIC.m){MIC.m.out='';MIC.m.el=''}render()},
+  wear:d=>{if(!wearOk(d.k)){const w=WEAR.find(x=>x[0]===d.k),b=BADGES.find(x=>x[0]===w[2]);toast(`À débloquer avec le succès « ${b[1]} » : ${b[2].toLowerCase()}`);return}cfg.wear=d.k;saveCfg();render()},
+  tab:d=>{stop();if(d.k!=='mic')micStop();S.sess=null;S.quiz=null;S.les=null;S.daily=null;S.chal=null;S.comp=null;S.tab=d.k;if(d.k==='friends'&&SOC.uid&&Date.now()-SOC.last>15000)socRefresh(false);render();window.scrollTo(0,0)},
   hear:d=>play(d.t),
   sess:d=>startSess(d.k),
   quiz:d=>startQuiz(d.k),
   quit:()=>{stop();S.sess=null;S.quiz=null;render()},
   lstart:d=>{startLesson(+d.u,+d.l);window.scrollTo(0,0)},
-  lquit:()=>{stop();S.les=null;render()},
-  lplay:()=>{const it=lItem();play(it.c)},
+  lquit:()=>{stop();dec.cb=null;S.les=null;render()},
+  lplay:()=>{const it=lItem();playIt(it)},
+  review:startReview,place:startPlace,placeplay:()=>S.place&&play(S.place.c),placepick:d=>placePick(+d.i),placestop:()=>{if(S.place&&!S.place.done)placeEnd()},placeclose:()=>{S.place=null;render();window.scrollTo(0,0)},
+  icr:startIcr,icrpick:d=>icrAns(+d.i),icrclose:()=>{stop();if(S.icr)clearTimeout(S.icr.to);S.icr=null;render()},
   lsel:d=>{const z=S.les,it=lItem();if(z.st!=='ask')return;z.sel=+d.i;if(it.t==='see')play(REV[it.o[z.sel]]||'');render()},
   ldit:()=>{const z=S.les;if(z.st!=='ask'||z.built.length>=7)return;z.built+='.';play('E');render()},
   ldah:()=>{const z=S.les;if(z.st!=='ask'||z.built.length>=7)return;z.built+='-';play('T');render()},
@@ -1649,7 +2048,13 @@ const A={
   bchal:d=>openBottle(d.id),ovclose:closeOv,ovskip:ovSkip,
   cplay:cPlay,csubmit:cSubmit,cclose:()=>{stop();S.chal=null;render()},
   comp:d=>{if(!SOC.friends.length){toast('Ajoute d\'abord un ami');return}startComp(d.to||(SOC.friends.length===1?SOC.friends[0].id:null),d.re)},
-  compto:d=>{S.comp.to=d.to;const tx=$('#ctext');if(tx)S.comp.text=CLEAN(tx.value).trim();render()},
+  compto:d=>{S.comp.to=d.to;S.comp.wpm=wpmOf(SOC.friends.find(x=>x.id===d.to));const tx=$('#ctext');if(tx)S.comp.text=CLEAN(tx.value).trim();render()},
+  compidea:compIdea,
+  bpopen:()=>{const me=SOC.me;S.bp={mode:me.bottle_chars?'custom':'auto',set:me.bottle_chars||KOCH.slice(0,prog.lv),wpm:wpmOf(me)};render()},
+  bpmode:d=>{S.bp.mode=d.k;render()},
+  bpchar:d=>{const b=S.bp;b.set=b.set.includes(d.t)?b.set.replace(d.t,''):[...KOCH].filter(c=>b.set.includes(c)||c===d.t).join('');render()},
+  bpfill:d=>{S.bp.set=d.k==='all'?KOCH:d.k==='mine'?KOCH.slice(0,prog.lv):'';render()},
+  bpcancel:()=>{S.bp=null;render()},bpsave:bpSave,
   compclose:()=>{stop();S.comp=null;render()},
   cprevplay:()=>{const z=S.comp;if(z&&z.text)play(z.text,{wpm:z.wpm})},
   csend:cSend,
@@ -1666,21 +2071,22 @@ sharecode:shareCode,socref:()=>{socRefresh(true);toast('Actualisé')},
   trplay:()=>play(S.tr.text),trstop:stop,
   trcopy:()=>{const b=$('#cpy');const done=()=>{if(b){b.innerHTML=`${ic('check')}Copié`;setTimeout(()=>{if(b.isConnected)b.innerHTML=`${ic('copy')}Copier`},1400)}};
     try{navigator.clipboard.writeText(toMorse(S.tr.text)).then(done,()=>{})}catch{}},
-  test:()=>play('CQ'),
+  test:()=>play('CQ',{clean:true}),testcond:()=>play('CQ CQ DE F4XYZ'),
   reset:()=>{if(!confirm('Tout réinitialiser : caractères, points, niveau, série et statistiques ?'))return;prog=PROG0();saveProg();render()}
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;try{ac()}catch{}A[el.dataset.a]&&A[el.dataset.a](el.dataset)});
-document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(S.daily){e.preventDefault();const z=S.daily;if(z.done)A.dclose();else if(z.st==='ask')dCheck();else dNext();return}if(S.chal&&!S.chal.res&&e.target.id==='cans'&&!e.shiftKey){e.preventDefault();cSubmit();return}if(e.target.id==='fcode'){addFriend();return}if(e.target.id==='rcode'){claimAccount();return}if(e.target.id==='uname'){socJoin();return}if(S.les){e.preventDefault();const z=S.les;if(z.done)A.lquit();else if(z.st==='ask')lCheck();else lNext();return}if(S.sess&&!S.sess.done){e.preventDefault();S.sess.res?nextItem():submitAns()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();keyOff()}else if(SOC.uid&&Date.now()-SOC.last>20000)socRefresh(true)});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(S.daily){e.preventDefault();const z=S.daily;if(z.done)A.dclose();else if(z.st==='ask')dCheck();else dNext();return}if(S.chal&&!S.chal.res&&e.target.id==='cans'&&!e.shiftKey){e.preventDefault();cSubmit();return}if(e.target.id==='fcode'){addFriend();return}if(e.target.id==='rcode'){claimAccount();return}if(e.target.id==='uname'){socJoin();return}if(S.les){if(sendItem()&&e.code!=='Enter')return;e.preventDefault();const z=S.les;if(z.done)A.lquit();else if(z.st==='ask')lCheck();else lNext();return}if(S.sess&&!S.sess.done){e.preventDefault();S.sess.res?nextItem():submitAns()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();keyOff();micStop();scheduleReminder()}else if(SOC.uid&&Date.now()-SOC.last>20000)socRefresh(true)});
 
 /* Bouton retour Android : quitte l'exercice, puis revient à Apprendre, puis ferme l'app */
 if(AppP&&AppP.addListener){try{Promise.resolve(AppP.addListener('backButton',()=>{
-  if($('#ov').classList.contains('on'))closeOv();else if(S.les)A.lquit();else if(S.daily)A.dclose();else if(S.chal)A.cclose();else if(S.comp)A.compclose();else if(S.sess||S.quiz)A.quit();else if(S.tab==='tr')A.tab({k:'practice'});else if(S.tab!=='learn')A.tab({k:'learn'});else AppP.exitApp&&AppP.exitApp();
+  if($('#ov').classList.contains('on'))closeOv();else if(S.les)A.lquit();else if(S.place)A.placestop(),A.placeclose();else if(S.icr)A.icrclose();else if(S.daily)A.dclose();else if(S.chal)A.cclose();else if(S.comp)A.compclose();else if(S.sess||S.quiz)A.quit();else if(S.tab==='tr'||S.tab==='mic')A.tab({k:'practice'});else if(S.tab!=='learn')A.tab({k:'learn'});else AppP.exitApp&&AppP.exitApp();
 })).catch(()=>{})}catch{}}
 /* Version web : service worker (hors ligne + installation sur l'écran d'accueil) */
 if(!native&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();
 socInit();
+setTimeout(()=>{checkBadges();scheduleReminder()},1200);
 </script>
 </body>
 </html>

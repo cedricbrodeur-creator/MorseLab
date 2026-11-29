@@ -25,6 +25,18 @@ create table if not exists public.profiles (
   updated_at   timestamptz not null default now()
 );
 
+-- Préférences des bouteilles reçues + ligue de la semaine (ajoutées après coup : idempotent)
+--   bottle_chars : caractères acceptés (null = automatique : les caractères débloqués du joueur)
+--   bottle_wpm   : vitesse préférée des bouteilles reçues
+alter table public.profiles add column if not exists bottle_chars text;
+alter table public.profiles add column if not exists bottle_wpm int not null default 12;
+alter table public.profiles add column if not exists week_key text;
+alter table public.profiles add column if not exists week_xp int not null default 0;
+alter table public.profiles drop constraint if exists profiles_bottle_chars_check;
+alter table public.profiles add constraint profiles_bottle_chars_check check (bottle_chars is null or bottle_chars ~ '^[A-Z0-9.,?/=]{1,41}$');
+alter table public.profiles drop constraint if exists profiles_bottle_wpm_check;
+alter table public.profiles add constraint profiles_bottle_wpm_check check (bottle_wpm between 5 and 40);
+
 -- Amitiés (stockées dans les deux sens : A->B et B->A)
 create table if not exists public.friendships (
   user_id    uuid not null references public.profiles(id) on delete cascade,
@@ -173,11 +185,17 @@ $$;
 -- Jette une bouteille à la mer vers un ami
 create or replace function public.send_challenge(p_to uuid, p_message text, p_wpm int default 15, p_reply_to uuid default null)
 returns public.challenges language plpgsql security definer set search_path = public as $$
-declare c public.challenges;
+declare c public.challenges; v_ok text; v_bad text;
         v_msg text := upper(btrim(regexp_replace(coalesce(p_message, ''), '\s+', ' ', 'g')));
 begin
   if auth.uid() is null then raise exception 'Non connecté'; end if;
   if not public.is_friend(auth.uid(), p_to) then raise exception 'Vous n''êtes pas amis'; end if;
+  -- le message ne doit contenir que des caractères que le destinataire accepte
+  select coalesce(p.bottle_chars, left('KMURESNAPTLWI.JZ=FOY,VG5/Q92H38B?47C1D60X', p.chars)) into v_ok
+    from public.profiles p where p.id = p_to;
+  select string_agg(distinct ch, ' ') into v_bad
+    from regexp_split_to_table(replace(v_msg, ' ', ''), '') as ch where strpos(v_ok, ch) = 0;
+  if v_bad is not null then raise exception 'Ton ami n''a pas encore appris : %', v_bad; end if;
   if (select count(*) from public.challenges where from_id = auth.uid() and created_at > now() - interval '1 day') >= 30 then
     raise exception 'Trop de bouteilles aujourd''hui (30 max)';
   end if;
@@ -335,6 +353,32 @@ begin
   return r;
 end $$;
 
+-- ---------------------------------------------------------------------
+-- PRÉFÉRENCES DES BOUTEILLES ET LIGUE DE LA SEMAINE
+-- ---------------------------------------------------------------------
+
+-- Caractères acceptés (null ou vide = automatique) et vitesse préférée des bouteilles reçues
+create or replace function public.set_bottle_prefs(p_chars text, p_wpm int)
+returns public.profiles language plpgsql security definer set search_path = public as $$
+declare r public.profiles; v text := nullif(upper(regexp_replace(coalesce(p_chars, ''), '[^A-Za-z0-9.,?/=]', '', 'g')), '');
+begin
+  if auth.uid() is null then raise exception 'Non connecté'; end if;
+  if v is not null then
+    select string_agg(distinct ch, '') into v from regexp_split_to_table(v, '') as ch;
+  end if;
+  update public.profiles set bottle_chars = v, bottle_wpm = greatest(5, least(coalesce(p_wpm, 12), 40)), updated_at = now()
+   where id = auth.uid() returning * into r;
+  if not found then raise exception 'Crée d''abord ton profil'; end if;
+  return r;
+end $$;
+
+-- Points gagnés cette semaine (ligue entre amis) ; p_week au format 2026-W48
+create or replace function public.set_week(p_week text, p_xp int)
+returns void language sql security definer set search_path = public as $$
+  update public.profiles set week_key = left(p_week, 10), week_xp = greatest(0, least(coalesce(p_xp, 0), 1000000))
+   where id = auth.uid() and p_week ~ '^[0-9]{4}-W[0-9]{2}$';
+$$;
+
 -- Droits d'exécution : seulement les joueurs connectés
 revoke execute on function public.is_friend(uuid, uuid)                        from public, anon;
 revoke execute on function public.ensure_profile(text)                         from public, anon;
@@ -348,6 +392,8 @@ revoke execute on function public.submit_daily(date, int, int)                 f
 revoke execute on function public.save_progress(jsonb, int, int, int, int, int) from public, anon;
 revoke execute on function public.new_recovery_code()                         from public, anon;
 revoke execute on function public.claim_account(text)                          from public, anon;
+revoke execute on function public.set_bottle_prefs(text, int)                  from public, anon;
+revoke execute on function public.set_week(text, int)                          from public, anon;
 
 grant execute on function public.is_friend(uuid, uuid)                         to authenticated;
 grant execute on function public.ensure_profile(text)                          to authenticated;
@@ -361,3 +407,5 @@ grant execute on function public.submit_daily(date, int, int)                  t
 grant execute on function public.save_progress(jsonb, int, int, int, int, int)  to authenticated;
 grant execute on function public.new_recovery_code()                          to authenticated;
 grant execute on function public.claim_account(text)                           to authenticated;
+grant execute on function public.set_bottle_prefs(text, int)                   to authenticated;
+grant execute on function public.set_week(text, int)                           to authenticated;
