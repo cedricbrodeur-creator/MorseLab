@@ -650,6 +650,7 @@ nav .dot{position:absolute;top:5px;left:calc(50% + 7px);width:10px;height:10px;b
 <div id="toast"></div>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
+<script src="i18n.js"></script>
 <script>
 "use strict";
 /* ============ DONNÉES ============ */
@@ -831,6 +832,34 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const disp=c=>c.replace(/[<>]/g,'');
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let cfg=Object.assign({wpm:18,eff:12,tone:620,vol:.7,audio:true,vib:true,flash:false,torch:false,keyer:'straight',swap:false,hint:true,goal:50,remind:false,remindH:19,qrn:0,qsb:false,qrm:false,wear:'none'},store.get('cfg',{}));
+/* ============ LANGUES : français (source), anglais, espagnol ============
+   L'app est écrite en français. À l'affichage, chaque texte est traduit par le dictionnaire I18N (www/i18n.js) :
+   clé = texte français exact, {} = morceau variable. Un MutationObserver traduit tout ce qui entre dans le DOM
+   (vues, toasts, fenêtres, attributs placeholder/title/aria-label) ; tt() sert pour le reste (notifications,
+   confirm, partage). Les textes sans minuscule (Morse, indicatifs, messages des bouteilles) ne sont jamais touchés,
+   ni ce qui est dans [data-notr]. Changer de langue recharge l'app. */
+const LANGS=[['fr','Français'],['en','English'],['es','Español']];
+const LANG=(()=>{const l=cfg.lang||(navigator.language||'').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===l)?l:'en'})();
+const I18X=new Map(),I18P=[],esr=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+if(LANG!=='fr'&&window.I18N){const k=LANG==='en'?0:1;
+  for(const fr in I18N){const v=I18N[fr][k];if(!v||v===fr&&!fr.includes('{}'))continue;
+    if(fr.includes('{}')){const parts=fr.split('{}');I18P.push([new RegExp('^'+parts.map(esr).join('(.+?)')+'$'),v,parts.join('').length])}else I18X.set(fr,v)}
+  I18P.sort((a,b)=>b[2]-a[2])}
+function tt(s){if(LANG==='fr'||s==null)return s;const str=String(s),t=str.replace(/\s+/g,' ').trim();if(!t)return str;
+  let r=I18X.get(t);
+  if(r==null)for(const [re,v] of I18P){const m=t.match(re);if(m){let i=0;r=v.replace(/\{(\d*)\}/g,(_,d)=>tt(m[d?+d+1:++i]||''));break}}
+  if(r==null)return str;return str.match(/^\s*/)[0]+r+str.match(/\s*$/)[0]}
+const TR_SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/,I18N_MISS=new Set(),TR_DONE=new WeakMap();
+function trText(n){const v=n.nodeValue;if(!v||TR_DONE.get(n)===v||!/[a-zà-ÿœ]/.test(v))return;const p=n.parentNode;if(!p||TR_SKIP.test(p.nodeName)||p.closest&&p.closest('[data-notr]'))return;
+  const r=tt(v);if(r!==v){TR_DONE.set(n,r);n.nodeValue=r}else I18N_MISS.add(v.trim())}
+function trAttr(el){for(const a of ['placeholder','title','aria-label']){const v=el.getAttribute&&el.getAttribute(a);if(v&&/[a-zà-ÿ]/.test(v)){const r=tt(v);if(r!==v)el.setAttribute(a,r)}}}
+function trTree(root){if(root.nodeType===3)return trText(root);if(root.nodeType!==1||TR_SKIP.test(root.nodeName))return;
+  trAttr(root);root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(trAttr);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())trText(n)}
+if(LANG!=='fr'){document.documentElement.lang=LANG;
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trText(m.target);else if(m.type==='attributes')trAttr(m.target);else m.addedNodes.forEach(trTree)}})
+    .observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
+  trTree(document.body)}
 const PROG0=()=>({lv:2,xp:0,streak:0,last:'',sess:0,chars:{},days:{},best:{},path:{}});
 let prog=Object.assign(PROG0(),store.get('prog',{}));
 const saveCfg=()=>store.set('cfg',cfg), saveProg=()=>store.set('prog',prog);
@@ -1667,7 +1696,7 @@ function vFriends(){
 async function addFriend(){const el=$('#fcode'),code=el?el.value.trim().toUpperCase():'';if(code.length!==6){toast('Le code ami fait 6 caractères');return}
   try{const f=await rpc('add_friend',{p_code:code});toast(`${f.username} est maintenant ton ami !`);await socRefresh(false)}catch(e){toast(e.message)}}
 function shareCode(){const c=SOC.me&&SOC.me.friend_code;if(!c)return;const txt=`Ajoute-moi sur MorseLab ! Mon code ami : ${c}`;
-  if(navigator.share)navigator.share({text:txt}).catch(()=>{});
+  if(navigator.share)navigator.share({text:tt(txt)}).catch(()=>{});
   else try{navigator.clipboard.writeText(c).then(()=>toast('Code copié'),()=>toast(c))}catch{toast(c)}}
 function bipTap(){const h=$('#bipHero'),b=$('#bipBub');if(!h)return;const act=S.hero?S.hero.act:'none';clearTimeout(bipTap.t);
   if(act==='sleep'){S.hero.act='none';h.innerHTML=mascot('wow','spin');if(b)b.textContent='Hein ? Ah, c\'est toi ! Je ne dormais pas, j\'écoutais les ondes.';play('HI');
@@ -1849,6 +1878,7 @@ function vSet(){
   const sl=(k,l,mn,mx,st)=>`<div class="set col"><div class="row"><span>${l}</span><span class="v" id="lab-${k}">${fmt(k,cfg[k])}</span></div><input type="range" data-cfg="${k}" min="${mn}" max="${mx}" step="${st}" value="${cfg[k]}" style="--p:${pct(cfg[k],mn,mx)}"></div>`;
   const tg=(k,l,n='')=>`<label class="set"><span>${l}${n?`<span class="note" style="display:block;margin:2px 0 0">${n}</span>`:''}</span><input type="checkbox" class="sw" data-cfg="${k}" ${cfg[k]?'checked':''}></label>`;
   return `<h1>Réglages</h1><p class="sub">Vitesse, son, vibration et lumière.</p>
+  <h2>Langue</h2><div class="card"><div class="seglist" data-notr>${LANGS.map(([k,l])=>`<button class="${LANG===k?'on':''}" data-a="lang" data-k="${k}">${l}</button>`).join('')}</div></div>
   <h2>Vitesse</h2><div class="card">${sl('wpm','Vitesse des caractères',5,40,1)}${sl('eff','Vitesse effective (Farnsworth)',5,40,1)}</div>
   <h2>Sorties</h2><div class="card">${tg('audio','Son',isIOS&&!native?'Coupé si l\'iPhone est en mode silencieux':'')}${sl('tone','Tonalité',400,900,10)}${sl('vol','Volume',0,1,.05)}${tg('vib','Vibration',!native&&!navigator.vibrate?'Non disponible dans ce navigateur':'')}${tg('flash','Flash d\'écran')}${tg('torch','Lampe torche',native?'':'Disponible uniquement dans l\'app')}
   <button class="btn sec" data-a="test">${ic('play')}Tester · CQ</button></div>
@@ -1956,44 +1986,93 @@ async function scheduleReminder(){if(!LN)return;try{await LN.cancel({notificatio
     :pick(['Bip a préparé ta leçon du jour. Trois minutes, promis !','Une bouteille t\'attend peut-être sur la plage de Bip…','Dit-dah ! C\'est l\'heure de ta pratique du jour.']);
   const later=new Date(at);later.setDate(later.getDate()+2);
   try{await LN.schedule({notifications:[
-    {id:101,title:'MorseLab',body,schedule:{at,allowWhileIdle:true},smallIcon:'ic_stat_morse',iconColor:'#F4A93B'},
-    {id:102,title:'Bip s\'ennuie de toi',body:'La plage est bien calme sans tes dits et tes dahs. On s\'y remet ?',schedule:{at:later,allowWhileIdle:true},smallIcon:'ic_stat_morse',iconColor:'#F4A93B'}]})}catch(e){}}
+    {id:101,title:'MorseLab',body:tt(body),schedule:{at,allowWhileIdle:true},smallIcon:'ic_stat_morse',iconColor:'#F4A93B'},
+    {id:102,title:tt('Bip s\'ennuie de toi'),body:tt('La plage est bien calme sans tes dits et tes dahs. On s\'y remet ?'),schedule:{at:later,allowWhileIdle:true},smallIcon:'ic_stat_morse',iconColor:'#F4A93B'}]})}catch(e){}}
 async function enableReminder(){if(!LN){toast('Les rappels fonctionnent dans l\'app installée');cfg.remind=false;saveCfg();render();return}
   try{const p=await LN.requestPermissions();if(p.display!=='granted'){cfg.remind=false;saveCfg();render();toast('Notifications refusées dans les réglages du téléphone');return}}catch{}
   scheduleReminder();toast(`Rappel programmé à ${+cfg.remindH||19} h`)}
 
 /* ============ DÉCODEUR MICRO : écouter du vrai Morse et l'afficher en texte ============
-   Banc de filtres de Goertzel (350–1200 Hz) par blocs de 256 échantillons : on suit la fréquence la plus présente,
-   l'enveloppe est comparée à un seuil adaptatif (bruit de fond / crête), puis les durées sont classées
-   en point / trait avec une estimation continue de la vitesse. */
-const MIC_F=Array.from({length:18},(_,i)=>350+i*50);
-function micNew(sr){return{sr,n:256,acc:MIC_F.map(()=>0),bi:-1,nf:1e-4,pk:1e-3,on:false,cnt:0,pend:0,run:0,dot:90,hist:[],elD:[],out:'',el:'',spaced:true,lvl:0,freq:0,chars:0}}
-function goertzel(x,f,sr){const k=2*Math.cos(2*Math.PI*f/sr);let s1=0,s2=0;for(let i=0;i<x.length;i++){const s0=x[i]+k*s1-s2;s2=s1;s1=s0}return Math.sqrt(Math.max(0,s1*s1+s2*s2-k*s1*s2))/x.length}
-function micBlock(m,x){const ms=m.n/m.sr*1000,mags=MIC_F.map(f=>goertzel(x,f,m.sr));
-  mags.forEach((v,i)=>m.acc[i]=m.acc[i]*.985+v);let bi=0;m.acc.forEach((v,i)=>{if(v>m.acc[bi])bi=i});m.bi=bi;m.freq=MIC_F[bi];
-  const v=Math.max(mags[bi],bi>0?mags[bi-1]*.7:0,bi<mags.length-1?mags[bi+1]*.7:0);
-  m.blk=(m.blk||0)+1;
-  /* bruit de fond : appris vite au début, puis lentement, et seulement entre les sons */
-  if(m.blk<12){m.nf=m.blk===1?v:m.nf*.7+v*.3;m.pk=m.nf*2}else if(v<m.nf)m.nf=m.nf*.8+v*.2;else if(!m.on)m.nf=m.nf*.995+v*.005;m.pk=v>m.pk&&v>m.nf*4?m.pk*.6+v*.4:Math.max(m.pk*.996,m.nf*2);
-  m.lvl=Math.min(1,(v-m.nf)/Math.max(1e-9,m.pk-m.nf));
-  const snr=m.pk>m.nf*4,want=snr&&(m.on?v>m.nf+(m.pk-m.nf)*.25:v>m.nf*4&&v>m.nf+(m.pk-m.nf)*.42);
-  /* anti-rebond : il faut 2 blocs de suite (≈ 11 ms) pour changer d'état */
-  if(want!==m.on){m.pend++;if(m.pend>=2){micEdge(m,m.run+ms*(m.pend-1));m.on=want;m.run=ms*m.pend;m.pend=0}else return}
-  else{m.pend=0;m.run+=ms}
-  if(!m.on){if(m.el&&m.run>m.dot*2.5)micFlush(m);if(!m.spaced&&m.run>m.dot*6){m.out+=' ';m.spaced=true}}}
-function micEdge(m,d){if(m.on){/* fin d'un son */if(d<m.dot*.3)return;
-    /* frontière point/trait : entre les deux groupes de durées récentes dès qu'on en a vu des deux sortes */
-    const h=m.hist;h.push(d);if(h.length>16)h.shift();const mn=Math.min(...h),mx=Math.max(...h);
-    const thr=mx/mn>=2?Math.sqrt(mn*mx):m.dot*2,sym=d<thr?'.':'-';m.el+=sym;m.elD.push(d);m.thr=thr;
-    const di=h.filter(x=>x<thr),da=h.filter(x=>x>=thr),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-    m.dot=Math.min(300,Math.max(25,di.length?avg(di):da.length?avg(da)/3:m.dot))}
-  else{/* fin d'un silence */if(m.el&&d>m.dot*2.5)micFlush(m)}}
-function micFlush(m){/* reclassement de la lettre avec la frontière la plus récente (corrige les premières lettres) */
-  if(m.thr&&m.elD.length===m.el.length)m.el=m.elD.map(d=>d<m.thr?'.':'-').join('');m.elD=[];
-  m.out+=disp(REV[m.el]||'?');m.el='';m.spaced=false;m.chars++;if(m.out.length>400)m.out=m.out.slice(-300)}
-function micFeed(m,data){/* découpe un flux en blocs de 256 */m.buf=m.buf?m.buf:new Float32Array(0);
-  const all=new Float32Array(m.buf.length+data.length);all.set(m.buf);all.set(data,m.buf.length);let i=0;
-  for(;i+m.n<=all.length;i+=m.n)micBlock(m,all.subarray(i,i+m.n));m.buf=all.slice(i)}
+   Fenêtre de 24 ms (Hann) avancée toutes les 4 ms, banc de Goertzel 375–1125 Hz (pas de 25 Hz).
+   Un son n'est retenu que s'il est PUR (une seule fréquence nettement au-dessus des autres, harmoniques
+   du haut-parleur exceptées : rejette voix, bruit, accords) et HACHÉ comme du Morse (plusieurs attaques
+   sur la même fréquence en peu de temps : rejette notes tenues, ronflements, sifflements). Quand une
+   fréquence est verrouillée, on rejoue les 1,6 dernières secondes pour ne pas perdre la première lettre.
+   Les parasites trop courts sont fusionnés, puis les durées sont classées point / trait et espaces
+   lettre / mot (deux groupes en k-moyennes), avec une vitesse estimée en continu. */
+const MIC_F=Array.from({length:31},(_,i)=>375+i*25);
+const MIC_SENS=[{on:10,off:5,pur:7,sec:5,lock:3.2},{on:6,off:3,pur:5,sec:4,lock:2.6},{on:4,off:2.2,pur:3.6,sec:3,lock:2.1}];
+function micNew(sr,sens=1){const win=Math.round(sr*.024),hop=Math.round(sr*.004),w=new Float32Array(win),n=MIC_F.length;
+  for(let i=0;i<win;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/(win-1));
+  return{sr,win,hop,w,ks:MIC_F.map(f=>2*Math.cos(2*Math.PI*f/sr)),buf:new Float32Array(0),x:new Float32Array(win),
+    fl:new Float32Array(n),sc:new Float32Array(n),ub:new Int16Array(n),dn:new Int16Array(n).fill(99),hist:[],L:-1,ms:hop/sr*1000,S:MIC_SENS[sens]||MIC_SENS[1],
+    raw:false,on:false,run:0,cand:0,carrier:false,pk:0,dot:60,tones:[],gaps:[],lg:[],cur:[],out:'',spaced:true,lvl:0,freq:0,chars:0,hops:0}}
+/* autres pics que la fréquence j (on ignore ±100 Hz autour et ses harmoniques 2f, 3f) */
+function micOther(mg,j){const n=mg.length,f=MIC_F[j];let s=0;
+  for(let b=0;b<n;b++){if(Math.abs(b-j)<=4)continue;const F=MIC_F[b];if(Math.abs(F-2*f)<=55||Math.abs(F-3*f)<=60)continue;if(mg[b]>s)s=mg[b]}return s}
+function micPure(m,fr,j){return fr.mg[j]>m.S.pur*fr.med&&fr.mg[j]>m.S.sec*micOther(fr.mg,j)}
+function micHop(m,x){const n=MIC_F.length,S=m.S,W=m.win,mg=new Float32Array(n);
+  for(let i=0;i<W;i++)m.x[i]=x[i]*m.w[i];
+  for(let b=0;b<n;b++){const k=m.ks[b];let s1=0,s2=0;for(let i=0;i<W;i++){const s0=m.x[i]+k*s1-s2;s2=s1;s1=s0}mg[b]=Math.sqrt(Math.max(0,s1*s1+s2*s2-k*s1*s2))/W+1e-9}
+  m.hops++;
+  /* plancher par bande : suit le bas du bruit (descend vite, remonte lentement) → un son continu finit par devenir « le fond » */
+  for(let b=0;b<n;b++){const f=m.fl[b];m.fl[b]=!f?mg[b]:mg[b]<f?Math.max(mg[b],f*.97):f*1.004}
+  const med=Array.from(mg).sort((a,b)=>a-b)[n>>1],fr={mg,fl:Float32Array.from(m.fl),med,i:m.hops};
+  m.hist.push(fr);if(m.hist.length>750)m.hist.shift();
+  /* attaques : une bande passe de « rien » à « son pur au-dessus du fond » → +1 preuve */
+  let bi=0;for(let b=1;b<n;b++)if(mg[b]>mg[bi])bi=b;
+  for(let b=0;b<n;b++)m.sc[b]*=.997;
+  for(let b=0;b<n;b++){const up=b===bi&&mg[b]>S.on*m.fl[b]&&micPure(m,fr,b)||(m.ub[b]>0&&Math.abs(b-bi)<=1&&mg[b]>S.off*m.fl[b]);
+    if(up){m.ub[b]++;if(m.ub[b]===3&&m.dn[b]>=4){m.sc[b]+=1;if(b>0)m.sc[b-1]+=.4;if(b<n-1)m.sc[b+1]+=.4}if(m.ub[b]>=3)m.dn[b]=0}
+    else{if(m.ub[b])m.ub[b]=0;if(m.dn[b]<99)m.dn[b]++}}
+  let best=0;for(let b=1;b<n;b++)if(m.sc[b]>m.sc[best])best=b;
+  const old=m.L;
+  if(m.fixF!=null)m.L=m.fixF;
+  else if(m.L<0){if(m.sc[best]>S.lock)m.L=best}
+  else if(best!==m.L&&(Math.abs(best-m.L)===1?m.sc[best]>m.sc[m.L]*1.2:m.sc[best]>2*m.sc[m.L]+1))m.L=best;
+  if(m.L>=0&&m.fixF==null&&m.sc[m.L]<.6&&!m.on)m.L=-1;
+  if(m.L>=0&&old<0){/* verrouillage : on rejoue l'historique récent */m.raw=false;m.on=false;m.run=0;m.cand=0;m.pk=0;m.partial=true;for(const h of m.hist)if(h.i>(m.done||0))micDetect(m,h)}
+  else if(m.L>=0)micDetect(m,fr);
+  else{m.lvl=Math.max(0,Math.min(1,Math.log(Math.max(1,mg[bi]/m.fl[bi]))/Math.log(S.on*3)))*.5;m.freq=0;micStep(m,false)}}
+function micDetect(m,fr){m.done=fr.i;const S=m.S,mg=fr.mg,n=mg.length;let j=m.L;if(j>0&&mg[j-1]>mg[j])j--;if(m.L<n-1&&mg[m.L+1]>mg[j])j=m.L+1;
+  const e=mg[j],snr=e/fr.fl[j];m.freq=MIC_F[j];
+  const raw=m.raw?snr>S.off&&e>S.pur*.5*fr.med&&e>.15*m.pk:snr>S.on&&micPure(m,fr,j)&&e>.3*m.pk;
+  m.pk=raw?Math.max(e,m.pk*.995):m.pk*.9985;m.raw=raw;
+  m.lvl=Math.max(0,Math.min(1,Math.log(Math.max(1,snr))/Math.log(S.on*3)));micStep(m,raw)}
+/* parasites : un son ou un silence trop court est fusionné avec ce qui l'entoure */
+function micStep(m,r){const ms=m.ms,d=m.dot;
+  if(r===m.on){if(m.cand){m.run+=m.cand;m.cand=0}m.run+=ms}
+  else{m.cand+=ms;const min=m.on?Math.max(10,Math.min(.3*d,30)):Math.max(14,Math.min(.4*d,40));
+    if(m.cand>=min){micEdge(m,m.on,m.run);m.on=r;m.run=m.cand;m.cand=0}}
+  /* son beaucoup trop long pour un trait : note tenue, sifflet… on jette la lettre en cours */
+  if(m.on&&!m.carrier&&m.run>Math.max(650,5.5*d)){m.carrier=true;m.cur=[]}
+  if(!m.on&&m.cur.length&&m.run>Math.min(2500,micWordGap(m)))micCommit(m)}
+function micWordGap(m){/* espace de mot : seuil entre les deux groupes de longs silences (gère le Farnsworth) */
+  const g=km2(m.lg);return g&&!g.one&&g.nh>0?Math.max(4*m.dot,Math.sqrt(g.lo*g.hi)):5*m.dot}
+function micEdge(m,wasOn,d){
+  if(wasOn){if(m.carrier){m.carrier=false;return}if(m.partial){m.partial=false;return}
+    m.tones.push(d);if(m.tones.length>24)m.tones.shift();m.cur.push(d);micDot(m);if(m.cur.length>80)micCommit(m)}
+  else if(d>=20&&m.partial)m.partial=false;
+  if(!wasOn&&m.tones.length){(d<2*m.dot?m.gaps:m.lg).push(d);if(m.cur.length)m.cur.push(-d);
+    if(m.gaps.length>24)m.gaps.shift();if(m.lg.length>16)m.lg.shift()}}
+/* le mot en cours est redécodé en entier avec la dernière vitesse estimée : les premières lettres se corrigent toutes seules */
+function micWord(m){const thr=2*m.dot,out=[];let code='';
+  const end=()=>{if(code){out.push(REV[code]?disp(REV[code]):'');code=''}};
+  for(const v of m.cur){if(v>0)code+=v<thr?'.':'-';else if(-v>=thr)end()}
+  const pend=code;end();return{txt:out.join(''),pend:m.on||m.run<thr?pend:''}}
+function micText(m){return m.out+micWord(m).txt}
+function micCommit(m){const w=micWord(m).txt;m.cur=[];if(!w)return;m.out+=w+' ';m.chars+=w.length;if(m.out.length>400)m.out=m.out.slice(-300)}
+/* deux groupes (k-moyennes en log) : points / traits, ou espaces courts / longs */
+function km2(a){if(a.length<2)return null;const l=a.map(Math.log);let lo=Math.min(...l),hi=Math.max(...l);if(hi-lo<.05)return{lo:Math.exp(lo),hi:Math.exp(hi),nl:a.length,nh:0,one:true};
+  let A=[],B=[];for(let it=0;it<8;it++){A=[];B=[];l.forEach(v=>(Math.abs(v-lo)<=Math.abs(v-hi)?A:B).push(v));const av=x=>x.reduce((s,v)=>s+v,0)/x.length;if(A.length)lo=av(A);if(B.length)hi=av(B)}
+  return{lo:Math.exp(lo),hi:Math.exp(hi),nl:A.length,nh:B.length,one:Math.exp(hi-lo)<1.9}}
+function micDot(m){const t=km2(m.tones);if(!t)return;let dot;
+  if(!t.one){dot=Math.exp((t.nl*Math.log(t.lo)+t.nh*Math.log(t.hi/3))/(t.nl+t.nh))}
+  else{const T=Math.sqrt(t.lo*t.hi),g=km2(m.gaps.filter(x=>x<T*2.5));
+    if(g&&m.gaps.length>=3)dot=T/g.lo>2?T/3:T;else return}
+  m.dot=Math.max(28,Math.min(160,dot))}
+function micFeed(m,data){const all=new Float32Array(m.buf.length+data.length);all.set(m.buf);all.set(data,m.buf.length);let i=0;
+  for(;i+m.win<=all.length;i+=m.hop)micHop(m,all.subarray(i,i+m.win));m.buf=all.slice(i)}
 
 const MIC={on:false,m:null,stream:null,ctx:null,raf:0};
 async function micStart(){if(MIC.on)return;
@@ -2001,29 +2080,33 @@ async function micStart(){if(MIC.on)return;
   catch(e){toast('Micro refusé : autorise-le dans les réglages du téléphone');return}
   const C=window.AudioContext||window.webkitAudioContext;MIC.ctx=new C();const src=MIC.ctx.createMediaStreamSource(MIC.stream);
   const sp=MIC.ctx.createScriptProcessor(1024,1,1),z=MIC.ctx.createGain();z.gain.value=0;
-  MIC.m=micNew(MIC.ctx.sampleRate);MIC.m.out=MIC.keep||'';
+  MIC.m=micNew(MIC.ctx.sampleRate,cfg.micSens??1);MIC.m.out=MIC.keep||'';
   sp.onaudioprocess=e=>{if(MIC.m)micFeed(MIC.m,e.inputBuffer.getChannelData(0))};
   src.connect(sp);sp.connect(z);z.connect(MIC.ctx.destination);MIC.on=true;render();micLoop()}
 function micStop(){if(!MIC.on)return;MIC.on=false;cancelAnimationFrame(MIC.raf);
   try{MIC.stream.getTracks().forEach(t=>t.stop())}catch{}try{MIC.ctx.close()}catch{}
-  if(MIC.m){MIC.keep=MIC.m.out;if(MIC.m.chars>=5)checkBadges({mic:true})}MIC.m=null;if(S.tab==='mic')render()}
+  if(MIC.m){micCommit(MIC.m);MIC.keep=MIC.m.out;if(MIC.m.chars>=5)checkBadges({mic:true})}MIC.m=null;if(S.tab==='mic')render()}
 function micLoop(){const m=MIC.m;if(!MIC.on||!m)return;
-  const o=$('#micout'),l=$('#micl'),f=$('#micf');
-  if(o)o.innerHTML=`${esc(m.out)}${m.el?`<span class="pend">${glyph(m.el)}</span>`:''}`||'<span style="color:var(--mu2);font:15px var(--sans);letter-spacing:0">J\'écoute…</span>';
+  const o=$('#micout'),l=$('#micl'),f=$('#micf'),w=micWord(m),txt=m.out+w.txt;
+  if(o)o.innerHTML=`${esc(txt)}${w.pend?`<span class="pend">${glyph(w.pend)}</span>`:''}`||'<span style="color:var(--mu2);font:15px var(--sans);letter-spacing:0">J’écoute…</span>';
   if(l)l.style.width=Math.round(m.lvl*100)+'%';if(l)l.classList.toggle('on',m.on);
-  if(f)f.textContent=`${m.freq} Hz · environ ${Math.round(1200/m.dot)} WPM`;
+  if(f)f.textContent=m.L>=0?`${m.freq||MIC_F[m.L]} Hz · environ ${Math.round(1200/m.dot)} WPM`:'Cherche un signal…';
   MIC.raf=requestAnimationFrame(micLoop)}
 function vMic(){return `<h1>Décodeur micro</h1><p class="sub">Approche le téléphone d'une radio, d'une vidéo ou d'un ami qui joue du Morse.</p>
   <div class="card rig"><i class="screw" style="left:7px;top:7px"></i><i class="screw" style="right:7px;top:7px"></i>
     <div class="row"><span class="kick">${MIC.on?'À l\'écoute':'Arrêté'}</span><span class="kick" id="micf"></span></div>
     <div class="lcd" id="micout" style="margin-top:10px;min-height:130px">${MIC.on?'':esc(MIC.keep||'')||'<span style="color:var(--mu2);font:15px var(--sans);letter-spacing:0">Le texte décodé apparaît ici</span>'}</div>
     <div class="meter"><i id="micl"></i></div>
+    <div class="kick" style="margin-top:14px">Sensibilité</div>
+    <div class="seglist">${[['0','Faible'],['1','Normale'],['2','Haute']].map(([k,l])=>`<button class="${String(cfg.micSens??1)===k?'on':''}" data-a="micsens" data-k="${k}">${l}</button>`).join('')}</div>
     <div class="btns"><button class="btn" data-a="micgo">${ic(MIC.on?'stop':'play')}${MIC.on?'Arrêter':'Écouter'}</button><button class="btn sec" data-a="micclr">${ic('erase')}Effacer</button></div></div>
-  <div class="hello">${mascot(MIC.on?'idle':'happy','live')}<div class="bubble">Je marche mieux avec un son clair entre 400 et 1 200 Hz, jusqu'à environ 30 WPM. Je m'adapte tout seul à la vitesse !</div></div>`}
+  <div class="hello">${mascot(MIC.on?'idle':'happy','live')}<div class="bubble">J'attends d'entendre un son pur qui s'allume et s'éteint avant de décoder : les voix et le bruit sont ignorés. Tonalité entre 400 et 1 100 Hz, de 8 à 35 WPM. Si je rate des lettres, passe en sensibilité Haute ; si j'invente des lettres, passe en Faible.</div></div>`}
 
 /* ============ ACTIONS ============ */
 const A={
-  micgo:()=>MIC.on?micStop():micStart(),micclr:()=>{MIC.keep='';if(MIC.m){MIC.m.out='';MIC.m.el=''}render()},
+  micgo:()=>MIC.on?micStop():micStart(),micclr:()=>{MIC.keep='';if(MIC.m){MIC.m.out='';MIC.m.cur=[]}render()},
+  lang:d=>{if(d.k===LANG)return;cfg.lang=d.k;saveCfg();location.reload()},
+  micsens:d=>{cfg.micSens=+d.k;saveCfg();if(MIC.m)MIC.m.S=MIC_SENS[cfg.micSens];render()},
   wear:d=>{if(!wearOk(d.k)){const w=WEAR.find(x=>x[0]===d.k),b=BADGES.find(x=>x[0]===w[2]);toast(`À débloquer avec le succès « ${b[1]} » : ${b[2].toLowerCase()}`);return}cfg.wear=d.k;saveCfg();render()},
   tab:d=>{stop();if(d.k!=='mic')micStop();S.sess=null;S.quiz=null;S.les=null;S.daily=null;S.chal=null;S.comp=null;S.tab=d.k;if(d.k==='friends'&&SOC.uid&&Date.now()-SOC.last>15000)socRefresh(false);render();window.scrollTo(0,0)},
   hear:d=>play(d.t),
@@ -2072,7 +2155,7 @@ sharecode:shareCode,socref:()=>{socRefresh(true);toast('Actualisé')},
   trcopy:()=>{const b=$('#cpy');const done=()=>{if(b){b.innerHTML=`${ic('check')}Copié`;setTimeout(()=>{if(b.isConnected)b.innerHTML=`${ic('copy')}Copier`},1400)}};
     try{navigator.clipboard.writeText(toMorse(S.tr.text)).then(done,()=>{})}catch{}},
   test:()=>play('CQ',{clean:true}),testcond:()=>play('CQ CQ DE F4XYZ'),
-  reset:()=>{if(!confirm('Tout réinitialiser : caractères, points, niveau, série et statistiques ?'))return;prog=PROG0();saveProg();render()}
+  reset:()=>{if(!confirm(tt('Tout réinitialiser : caractères, points, niveau, série et statistiques ?')))return;prog=PROG0();saveProg();render()}
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;try{ac()}catch{}A[el.dataset.a]&&A[el.dataset.a](el.dataset)});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(S.daily){e.preventDefault();const z=S.daily;if(z.done)A.dclose();else if(z.st==='ask')dCheck();else dNext();return}if(S.chal&&!S.chal.res&&e.target.id==='cans'&&!e.shiftKey){e.preventDefault();cSubmit();return}if(e.target.id==='fcode'){addFriend();return}if(e.target.id==='rcode'){claimAccount();return}if(e.target.id==='uname'){socJoin();return}if(S.les){if(sendItem()&&e.code!=='Enter')return;e.preventDefault();const z=S.les;if(z.done)A.lquit();else if(z.st==='ask')lCheck();else lNext();return}if(S.sess&&!S.sess.done){e.preventDefault();S.sess.res?nextItem():submitAns()}});

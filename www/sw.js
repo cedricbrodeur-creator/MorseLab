@@ -1,8 +1,8 @@
 /* Service worker MorseLab (version web uniquement).
    Réseau d'abord pour tous les fichiers de l'app (les mises à jour arrivent tout de suite),
    copie en cache pour fonctionner hors ligne. Les appels Supabase (autre domaine) ne passent pas par ici. */
-const CACHE = 'morselab-v3';
-const SHELL = ['./', './index.html', './config.js', './vendor/supabase.js', './manifest.webmanifest', './fonts/bricolage.woff2',
+const CACHE = 'morselab-v4';
+const SHELL = ['./', './index.html', './config.js', './vendor/supabase.js', './i18n.js', './manifest.webmanifest', './fonts/bricolage.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
