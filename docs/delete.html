@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MorseLab · Supprimer mon compte</title>
+<meta name="description" content="Supprimer son compte MorseLab et toutes ses données en ligne.">
+<style>
+:root{--bg:#110F0D;--s1:#1C1915;--tx:#F4EDE0;--mu:#BDB3A3;--ac:#F4A93B;--bad:#EF7D61;--ok:#7BC47F;--line:#3C362F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;line-height:1.15;margin:8px 0 12px}h2{font-size:18px;margin:24px 0 6px;color:var(--ac)}
+.muted{color:var(--mu)}a{color:var(--ac)}ol,ul{padding-left:20px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:700 20px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:var(--bad);color:#1B0D08;font:700 16px system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+label{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}
+label input{width:auto;margin-top:4px}
+#msg{margin-top:12px;font-weight:600}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+nav button{width:auto;margin:0;padding:6px 14px;background:transparent;color:var(--tx);border:1px solid var(--line);border-radius:999px;font-weight:500}
+nav button.on{border-color:var(--ac);color:var(--ac)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-bottom:16px}
+.logo svg{width:34px;height:16px;fill:var(--ac)}
+</style></head><body><main>
+<div class="logo"><svg viewBox="0 0 26 12" aria-hidden="true"><circle cx="5" cy="6" r="4"/><rect x="11" y="2" width="15" height="8" rx="4"/></svg>MorseLab</div>
+<nav id="langs"><button data-l="fr">Français</button><button data-l="en">English</button><button data-l="es">Español</button></nav>
+<div id="page"></div>
+</main>
+<script>
+const SB={url:'https://uhcxrsklmlmewupeqpzq.supabase.co',key:'sb_publishable_KglUSf0iaXEVaOULyCKexw_bgP9hdu6'};
+const T={
+fr:{t:'Supprimer mon compte MorseLab',
+ intro:'Ta progression est d\'abord enregistrée sur ton téléphone. Un compte en ligne n\'existe que si tu as créé un profil Amis.',
+ h1:'Avec l\'app installée',
+ s1:'Ouvre MorseLab › <b>Réglages</b> › <b>Compte et confidentialité</b> › <b>Supprimer mon compte en ligne</b>.',
+ h2:'Sans l\'app',
+ s2:'Entre ton code de récupération (onglet Amis de l\'app, format XXXX-XXXX-XXXX).',
+ what:'Sont supprimés immédiatement et définitivement : ton profil et pseudo, ton code ami, tes amitiés, les bouteilles envoyées et reçues, tes résultats au défi du jour, ta sauvegarde en ligne et ton code de récupération. Rien n\'est conservé.',
+ ok:'Je comprends que cette suppression est définitive.',btn:'Supprimer mon compte',
+ bad:'Code de récupération invalide.',done:'Ton compte et toutes tes données en ligne ont été supprimés.',err:'Erreur réseau, réessaie plus tard.',
+ lost:'Code perdu ? Désinstaller l\'app efface les données du téléphone. Pour les données en ligne, écris-nous avec ton pseudo et ton code ami : ',
+ priv:'Politique de confidentialité'},
+en:{t:'Delete my MorseLab account',
+ intro:'Your progress is stored on your phone first. An online account exists only if you created a Friends profile.',
+ h1:'With the app installed',
+ s1:'Open MorseLab › <b>Settings</b> › <b>Account and privacy</b> › <b>Delete my online account</b>.',
+ h2:'Without the app',
+ s2:'Enter your recovery code (Friends tab in the app, format XXXX-XXXX-XXXX).',
+ what:'Deleted immediately and permanently: your profile and nickname, friend code, friendships, bottles sent and received, daily challenge results, online backup and recovery code. Nothing is kept.',
+ ok:'I understand this deletion is permanent.',btn:'Delete my account',
+ bad:'Invalid recovery code.',done:'Your account and all your online data have been deleted.',err:'Network error, please try again later.',
+ lost:'Lost your code? Uninstalling the app removes data on the phone. For online data, contact us with your nickname and friend code: ',
+ priv:'Privacy policy'},
+es:{t:'Eliminar mi cuenta de MorseLab',
+ intro:'Tu progreso se guarda primero en tu teléfono. Solo existe una cuenta en línea si creaste un perfil de Amigos.',
+ h1:'Con la app instalada',
+ s1:'Abre MorseLab › <b>Ajustes</b> › <b>Cuenta y privacidad</b> › <b>Eliminar mi cuenta en línea</b>.',
+ h2:'Sin la app',
+ s2:'Introduce tu código de recuperación (pestaña Amigos de la app, formato XXXX-XXXX-XXXX).',
+ what:'Se borran de inmediato y para siempre: tu perfil y apodo, tu código de amigo, tus amistades, las botellas enviadas y recibidas, tus resultados del reto del día, tu copia en línea y tu código de recuperación. No se conserva nada.',
+ ok:'Entiendo que esta eliminación es definitiva.',btn:'Eliminar mi cuenta',
+ bad:'Código de recuperación no válido.',done:'Tu cuenta y todos tus datos en línea se han eliminado.',err:'Error de red, inténtalo más tarde.',
+ lost:'¿Perdiste el código? Desinstalar la app borra los datos del teléfono. Para los datos en línea, escríbenos con tu apodo y tu código de amigo: ',
+ priv:'Política de privacidad'}};
+const ISSUES='https://github.com/cedricbrodeur-creator/MorseLab/issues';
+let L=(location.hash.slice(1)||navigator.language||'en').slice(0,2);if(!T[L])L='en';
+function show(){const t=T[L];document.documentElement.lang=L;document.title='MorseLab · '+t.btn;
+  document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  document.getElementById('page').innerHTML=`<h1>${t.t}</h1><p class="muted">${t.intro}</p>
+  <h2>${t.h1}</h2><p>${t.s1}</p>
+  <h2>${t.h2}</h2><p>${t.s2}</p>
+  <div class="card"><input id="code" maxlength="16" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
+   <label><input type="checkbox" id="sure"> ${t.ok}</label>
+   <button id="go" disabled>${t.btn}</button><div id="msg" role="status"></div></div>
+  <p class="muted" style="margin-top:20px">${t.what}</p>
+  <p class="muted">${t.lost}<a href="${ISSUES}">${ISSUES.replace('https://','')}</a></p>
+  <p><a href="privacy.html#${L}">${t.priv}</a></p>`;
+  const code=document.getElementById('code'),sure=document.getElementById('sure'),go=document.getElementById('go'),msg=document.getElementById('msg');
+  const upd=()=>{go.disabled=!(sure.checked&&code.value.replace(/[^A-Za-z0-9]/g,'').length===12)};
+  code.oninput=upd;sure.onchange=upd;
+  go.onclick=async()=>{go.disabled=true;msg.textContent='…';msg.style.color='';
+    try{const r=await fetch(SB.url+'/rest/v1/rpc/delete_account_with_code',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key,Authorization:'Bearer '+SB.key},body:JSON.stringify({p_code:code.value})});
+      if(r.ok){msg.textContent=t.done;msg.style.color='var(--ok)';code.value='';sure.checked=false;return}
+      const e=await r.json().catch(()=>({}));msg.textContent=/invalide/i.test(e.message||'')?t.bad:t.err;msg.style.color='var(--bad)'}
+    catch{msg.textContent=t.err;msg.style.color='var(--bad)'}
+    upd()}}
+document.getElementById('langs').onclick=e=>{const l=e.target.dataset&&e.target.dataset.l;if(l){L=l;history.replaceState(null,'','#'+l);show()}};
+show();
+</script></body></html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MorseLab · Confidentialité</title>
+<meta name="description" content="Politique de confidentialité de l'application MorseLab.">
+<style>
+:root{--bg:#110F0D;--s1:#1C1915;--tx:#F4EDE0;--mu:#BDB3A3;--ac:#F4A93B;--line:#3C362F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+nav a{color:var(--tx);text-decoration:none;padding:6px 14px;border:1px solid var(--line);border-radius:999px}
+nav a:hover{border-color:var(--ac);color:var(--ac)}
+h1{font-size:30px;line-height:1.15;margin:8px 0 4px}h2{font-size:19px;margin:28px 0 6px;color:var(--ac)}
+section{border-top:1px solid var(--line);padding-top:24px;margin-top:40px}
+.muted{color:var(--mu)}a{color:var(--ac)}
+ul{padding-left:20px}li{margin:4px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo svg{width:34px;height:16px;fill:var(--ac)}
+</style></head><body><main>
+<div class="logo"><svg viewBox="0 0 26 12" aria-hidden="true"><circle cx="5" cy="6" r="4"/><rect x="11" y="2" width="15" height="8" rx="4"/></svg>MorseLab</div>
+<nav><a href="#fr">Français</a><a href="#en">English</a><a href="#es">Español</a><a href="delete.html">Supprimer mon compte · Delete my account</a></nav>
+
+<section id="fr" style="border:0;margin:0;padding:0">
+<h1>Politique de confidentialité</h1>
+<p class="muted">Dernière mise à jour : 30 novembre 2026</p>
+<p>MorseLab est une application pour apprendre le code Morse. Elle est conçue pour fonctionner sans compte : tant que tu ne crées pas de profil Amis, rien ne quitte ton téléphone.</p>
+<h2>Ce qui reste sur ton téléphone</h2>
+<ul><li>Ta progression (caractères appris, points, série, statistiques) et tes réglages sont enregistrés uniquement sur l'appareil.</li>
+<li><b>Micro :</b> le décodeur micro analyse le son en direct, sur le téléphone. Aucun son n'est enregistré, conservé ni envoyé. Le micro n'est utilisé que quand tu touches « Écouter ».</li>
+<li><b>Notifications :</b> le rappel quotidien est programmé sur le téléphone, sans serveur.</li></ul>
+<h2>Si tu crées un profil Amis (facultatif)</h2>
+<p>Pour les amis, les bouteilles à la mer, le défi du jour et la ligue, MorseLab utilise Supabase (hébergement de base de données). Un compte anonyme est créé : aucune adresse e-mail, aucun numéro de téléphone, aucun nom réel n'est demandé. Sont alors enregistrés :</p>
+<ul><li>le pseudo que tu choisis et ton code ami ;</li>
+<li>un résumé de progression visible par tes amis (niveau, points, série, nombre de caractères et de leçons, points de la semaine) ;</li>
+<li>la sauvegarde de ta progression, pour la retrouver après une réinstallation ;</li>
+<li>les bouteilles envoyées et reçues (messages courts en lettres et chiffres) et tes scores au défi du jour ;</li>
+<li>l'empreinte chiffrée (SHA-256) de ton code de récupération, jamais le code lui-même.</li></ul>
+<p>Ces données ne sont visibles que par toi et par les amis que tu as ajoutés avec leur code. Elles servent uniquement à faire fonctionner ces fonctions. Elles ne sont ni vendues, ni partagées à des fins publicitaires, ni utilisées pour du profilage. Les échanges sont chiffrés (HTTPS).</p>
+<h2>Supprimer tes données</h2>
+<ul><li>Dans l'app : <b>Réglages › Compte et confidentialité › Supprimer mon compte en ligne</b>. Tout est effacé immédiatement et définitivement.</li>
+<li>Sans l'app (désinstallée) : <a href="delete.html">page de suppression</a> avec ton code de récupération.</li>
+<li>Les données locales disparaissent en désinstallant l'app ou avec « Réinitialiser la progression ».</li></ul>
+<h2>Publicité, analyses et enfants</h2>
+<p>MorseLab ne contient aucun outil de suivi publicitaire ni d'analyse d'audience. L'app ne s'adresse pas spécialement aux enfants de moins de 13 ans et ne collecte sciemment aucune donnée personnelle les concernant. Si cette politique change (par exemple avec l'ajout de publicités), elle sera mise à jour ici avant le changement.</p>
+<h2>Contact</h2>
+<p>Pour toute question : <a href="https://github.com/cedricbrodeur-creator/MorseLab/issues">github.com/cedricbrodeur-creator/MorseLab/issues</a>.</p>
+</section>
+
+<section id="en">
+<h1>Privacy policy</h1>
+<p class="muted">Last updated: November 30, 2026</p>
+<p>MorseLab is an app for learning Morse code. It works without an account: until you create a Friends profile, nothing leaves your phone.</p>
+<h2>What stays on your phone</h2>
+<ul><li>Your progress (characters learned, points, streak, statistics) and settings are stored only on the device.</li>
+<li><b>Microphone:</b> the mic decoder analyzes sound live, on the phone. No audio is recorded, stored or sent. The microphone is used only after you tap "Listen".</li>
+<li><b>Notifications:</b> the daily reminder is scheduled on the phone, with no server.</li></ul>
+<h2>If you create a Friends profile (optional)</h2>
+<p>For friends, messages in a bottle, the daily challenge and the league, MorseLab uses Supabase (database hosting). An anonymous account is created: no email address, phone number or real name is requested. The following is stored:</p>
+<ul><li>the nickname you choose and your friend code;</li>
+<li>a progress summary visible to your friends (level, points, streak, number of characters and lessons, weekly points);</li>
+<li>a backup of your progress, so you can restore it after reinstalling;</li>
+<li>bottles sent and received (short messages in letters and numbers) and your daily challenge scores;</li>
+<li>the hashed fingerprint (SHA-256) of your recovery code, never the code itself.</li></ul>
+<p>This data is visible only to you and to friends you added with their code. It is used only to run these features. It is not sold, shared for advertising, or used for profiling. All traffic is encrypted (HTTPS).</p>
+<h2>Deleting your data</h2>
+<ul><li>In the app: <b>Settings › Account and privacy › Delete my online account</b>. Everything is erased immediately and permanently.</li>
+<li>Without the app (uninstalled): <a href="delete.html">deletion page</a> with your recovery code.</li>
+<li>Local data is removed by uninstalling the app or with "Reset progress".</li></ul>
+<h2>Ads, analytics and children</h2>
+<p>MorseLab contains no advertising trackers or audience analytics. The app is not specifically aimed at children under 13 and does not knowingly collect personal data from them. If this policy changes (for example if ads are added), it will be updated here before the change.</p>
+<h2>Contact</h2>
+<p>Questions: <a href="https://github.com/cedricbrodeur-creator/MorseLab/issues">github.com/cedricbrodeur-creator/MorseLab/issues</a>.</p>
+</section>
+
+<section id="es">
+<h1>Política de privacidad</h1>
+<p class="muted">Última actualización: 30 de noviembre de 2026</p>
+<p>MorseLab es una aplicación para aprender código Morse. Funciona sin cuenta: mientras no crees un perfil de Amigos, nada sale de tu teléfono.</p>
+<h2>Lo que se queda en tu teléfono</h2>
+<ul><li>Tu progreso (caracteres aprendidos, puntos, racha, estadísticas) y tus ajustes se guardan solo en el dispositivo.</li>
+<li><b>Micrófono:</b> el decodificador analiza el sonido en directo, en el teléfono. Ningún sonido se graba, se guarda ni se envía. El micrófono solo se usa al tocar «Escuchar».</li>
+<li><b>Notificaciones:</b> el recordatorio diario se programa en el teléfono, sin servidor.</li></ul>
+<h2>Si creas un perfil de Amigos (opcional)</h2>
+<p>Para los amigos, los mensajes en botella, el reto del día y la liga, MorseLab usa Supabase (alojamiento de base de datos). Se crea una cuenta anónima: no se pide correo electrónico, teléfono ni nombre real. Se guarda:</p>
+<ul><li>el apodo que eliges y tu código de amigo;</li>
+<li>un resumen de progreso visible para tus amigos (nivel, puntos, racha, número de caracteres y lecciones, puntos de la semana);</li>
+<li>una copia de tu progreso, para recuperarlo tras reinstalar;</li>
+<li>las botellas enviadas y recibidas (mensajes cortos con letras y números) y tus puntuaciones del reto del día;</li>
+<li>la huella cifrada (SHA-256) de tu código de recuperación, nunca el código en sí.</li></ul>
+<p>Estos datos solo los ves tú y los amigos que añadiste con su código. Solo sirven para que estas funciones funcionen. No se venden, no se comparten con fines publicitarios ni se usan para perfiles. Las conexiones están cifradas (HTTPS).</p>
+<h2>Eliminar tus datos</h2>
+<ul><li>En la app: <b>Ajustes › Cuenta y privacidad › Eliminar mi cuenta en línea</b>. Todo se borra de inmediato y para siempre.</li>
+<li>Sin la app (desinstalada): <a href="delete.html">página de eliminación</a> con tu código de recuperación.</li>
+<li>Los datos locales se borran al desinstalar la app o con «Reiniciar el progreso».</li></ul>
+<h2>Publicidad, analítica y menores</h2>
+<p>MorseLab no contiene rastreadores publicitarios ni analítica de audiencia. La app no está dirigida específicamente a menores de 13 años y no recopila a sabiendas datos personales suyos. Si esta política cambia (por ejemplo, al añadir anuncios), se actualizará aquí antes del cambio.</p>
+<h2>Contacto</h2>
+<p>Preguntas: <a href="https://github.com/cedricbrodeur-creator/MorseLab/issues">github.com/cedricbrodeur-creator/MorseLab/issues</a>.</p>
+</section>
+</main></body></html>

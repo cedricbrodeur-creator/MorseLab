@@ -409,3 +409,39 @@ grant execute on function public.new_recovery_code()                          to
 grant execute on function public.claim_account(text)                           to authenticated;
 grant execute on function public.set_bottle_prefs(text, int)                   to authenticated;
 grant execute on function public.set_week(text, int)                           to authenticated;
+
+-- ---------------------------------------------------------------------
+-- SUPPRESSION DU COMPTE (exigée par Google Play)
+-- Supprime le profil, les amitiés, les bouteilles, les résultats du défi,
+-- la sauvegarde, le code de récupération et l'utilisateur lui-même.
+-- ---------------------------------------------------------------------
+
+-- Depuis l'app : supprime le compte connecté
+create or replace function public.delete_my_account()
+returns void language plpgsql security definer set search_path = public, auth as $$
+declare v uuid := auth.uid();
+begin
+  if v is null then raise exception 'Non connecté'; end if;
+  delete from public.profiles where id = v;   -- en cascade : amitiés, bouteilles, défi du jour
+  delete from auth.users      where id = v;   -- en cascade : sauvegarde, code de récupération, sessions
+end $$;
+
+-- Depuis la page web (app désinstallée) : supprime le compte lié à un code de récupération
+create or replace function public.delete_account_with_code(p_code text)
+returns boolean language plpgsql security definer set search_path = public, auth, extensions as $$
+declare v uuid; v_code text := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g'));
+begin
+  select user_id into v from public.recovery where code_hash = encode(digest(v_code, 'sha256'), 'hex');
+  if not found then
+    perform pg_sleep(1);  -- freine les essais au hasard
+    raise exception 'Code de récupération invalide';
+  end if;
+  delete from public.profiles where id = v;
+  delete from auth.users      where id = v;
+  return true;
+end $$;
+
+revoke execute on function public.delete_my_account()              from public, anon;
+grant  execute on function public.delete_my_account()              to authenticated;
+revoke execute on function public.delete_account_with_code(text)   from public;
+grant  execute on function public.delete_account_with_code(text)   to anon, authenticated;

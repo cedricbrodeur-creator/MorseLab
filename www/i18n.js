@@ -707,4 +707,11 @@ window.I18N={"(lundi). Toutes les activités rapportent des points.": ["(Monday)
 "Bonsoir (soir)": ["Good evening","Buenas noches"],
 "{} · {}": ["{} · {}","{} · {}"],
 "jours": ["days","días"],
-"jour": ["day","día"]};
+"jour": ["day","día"],
+"Compte et confidentialité": ["Account and privacy","Cuenta y privacidad"],
+"Le micro est analysé sur le téléphone : aucun son n'est enregistré ni envoyé.": ["The microphone is analyzed on the phone: no sound is recorded or sent.","El micrófono se analiza en el teléfono: ningún sonido se graba ni se envía."],
+"Politique de confidentialité": ["Privacy policy","Política de privacidad"],
+"Supprimer mon compte en ligne": ["Delete my online account","Eliminar mi cuenta en línea"],
+"Efface ton profil, tes amis, tes bouteilles et ta sauvegarde en ligne. Ta progression reste sur ce téléphone.": ["Erases your profile, friends, bottles and online backup. Your progress stays on this phone.","Borra tu perfil, tus amigos, tus botellas y tu copia en línea. Tu progreso se queda en este teléfono."],
+"Supprimer définitivement ton compte en ligne ? Ton profil, tes amis, tes bouteilles et ta sauvegarde en ligne seront effacés. Ta progression reste sur ce téléphone.": ["Permanently delete your online account? Your profile, friends, bottles and online backup will be erased. Your progress stays on this phone.","¿Eliminar definitivamente tu cuenta en línea? Se borrarán tu perfil, tus amigos, tus botellas y tu copia en línea. Tu progreso se queda en este teléfono."],
+"Compte en ligne supprimé": ["Online account deleted","Cuenta en línea eliminada"]};

@@ -75,6 +75,7 @@ p{margin:10px 0}
 .btn.sec:active{box-shadow:0 1px 0 #0B0A08,inset 0 0 0 1.5px var(--line2)}
 .btn:disabled{background:var(--s3);color:var(--mu2);box-shadow:0 4px 0 #0B0A08}
 .btns{display:flex;gap:10px}.btns .btn{flex:1}
+a.btn{text-decoration:none;box-sizing:border-box}
 .ghost{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--line2);border-radius:11px;padding:8px 12px;font:650 14px var(--disp);color:var(--tx)}
 .ghost:active{transform:scale(.97)}
 .ghost svg.i{width:16px;height:16px}
@@ -1352,6 +1353,18 @@ async function cloudRestore(){if(!SOC.uid)return false;
     if(c&&typeof c.xp==='number'&&c.xp>(prog.xp||0)){prog=Object.assign(PROG0(),c);saveProg();toast('Progression restaurée depuis ton compte');return true}}
   catch(e){}
   return false}
+/* ---- Suppression du compte en ligne (exigée par Google Play) ----
+   delete_my_account efface le profil, les amitiés, les bouteilles, le défi, la sauvegarde et l'utilisateur.
+   Sans l'app : page web docs/delete.html avec le code de récupération. La progression locale est gardée. */
+const PRIVACY_URL='https://cedricbrodeur-creator.github.io/MorseLab/privacy.html';
+async function deleteAccount(){if(!SOC.me||SOC.busy)return;
+  if(!confirm(tt('Supprimer définitivement ton compte en ligne ? Ton profil, tes amis, tes bouteilles et ta sauvegarde en ligne seront effacés. Ta progression reste sur ce téléphone.')))return;
+  SOC.busy=true;render();
+  try{await rpc('delete_my_account');clearTimeout(pushT);try{localStorage.removeItem(recovKey())}catch{}
+    try{await sbc().auth.signOut({scope:'local'})}catch{}
+    Object.assign(SOC,{uid:null,user:null,me:null,friends:[],ch:[],daily:[],auth:null});S.showRc=false;toast('Compte en ligne supprimé')}
+  catch(e){toast(e.message)}
+  SOC.busy=false;render()}
 const recovKey=()=>'recov-'+SOC.uid;
 let recovBusy=false;
 async function ensureRecov(){if(!SOC.me||recovBusy||store.get(recovKey(),null))return;recovBusy=true;
@@ -1895,6 +1908,11 @@ function vSet(){
   <h2>Entraînement</h2><div class="card">
   ${tg('hint','Indice','Affiche le nombre de caractères à trouver')}
   <button class="btn sec" data-a="reset">Réinitialiser la progression</button></div>
+  <h2>Compte et confidentialité</h2><div class="card">
+  <p class="note" style="margin:0">Le micro est analysé sur le téléphone : aucun son n'est enregistré ni envoyé.</p>
+  <a class="btn sec" href="${PRIVACY_URL}#${LANG}" target="_blank" rel="noopener">${ic('lock')}Politique de confidentialité</a>
+  ${SOC.me?`<button class="btn sec" data-a="delacct" ${SOC.busy?'disabled':''}>Supprimer mon compte en ligne</button>
+  <p class="note">Efface ton profil, tes amis, tes bouteilles et ta sauvegarde en ligne. Ta progression reste sur ce téléphone.</p>`:''}</div>
   <div class="foot">${LOGO}<span>Rien n'est envoyé en ligne sans profil Amis</span></div>`}
 document.addEventListener('input',e=>{if(e.target.id==='bpwpm'&&S.bp){const v=+e.target.value;S.bp.wpm=v;$('#bpwpmv').textContent=v+' WPM';e.target.style.setProperty('--p',pct(v,5,30));return}
   const k=e.target.dataset&&e.target.dataset.cfg;if(!k)return;
@@ -2142,7 +2160,7 @@ const A={
   cprevplay:()=>{const z=S.comp;if(z&&z.text)play(z.text,{wpm:z.wpm})},
   csend:cSend,
   join:socJoin,addf:addFriend,
-  rclaim:claimAccount,rcshow:()=>{const c=store.get(recovKey(),null);if(!S.showRc){S.showRc=true;render();return}try{navigator.clipboard.writeText(c).then(()=>toast('Code copié'),()=>toast(c))}catch{toast(c)}},alogin:()=>{SOC.auth={mode:'login'};render()},acancel:()=>{SOC.auth=null;render()},
+  rclaim:claimAccount,delacct:deleteAccount,rcshow:()=>{const c=store.get(recovKey(),null);if(!S.showRc){S.showRc=true;render();return}try{navigator.clipboard.writeText(c).then(()=>toast('Code copié'),()=>toast(c))}catch{toast(c)}},alogin:()=>{SOC.auth={mode:'login'};render()},acancel:()=>{SOC.auth=null;render()},
 sharecode:shareCode,socref:()=>{socRefresh(true);toast('Actualisé')},
   replay:()=>{const s=S.sess;if(s)play(s.items[s.i])},
   submit:submitAns,next:nextItem,

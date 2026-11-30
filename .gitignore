@@ -8,3 +8,9 @@ android/app/src/main/assets/capacitor.config.json
 android/app/src/main/assets/capacitor.plugins.json
 *.apk
 *.ipa
+
+# Clés de signature (ne jamais publier)
+android/keystore.properties
+*.jks
+*.keystore
+*.aab
